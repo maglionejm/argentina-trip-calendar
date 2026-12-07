@@ -18,6 +18,26 @@ location, booking reference and notes.
 - `config.js` holds the project address and its publishable key. Those are
   designed to be public, so this repository can be public (free GitHub Pages).
 
+## Security notes
+
+- **The only key in this repository is the publishable key**, and it has to
+  be here: a static page has no server to hide it on, and the browser needs
+  it to reach the project. On its own it grants nothing. Without a sign-in
+  the database refuses every read and write of the events.
+- **Never commit** the `secret` / `service_role` key, the database password,
+  the two account passwords, the real emails, or a file from **Export
+  events**. `.gitignore` blocks the export file and common credential files,
+  and GitHub push protection rejects pushes that contain known secret formats.
+- **Keep `setup.sql` with the example emails.** Put the real ones in only
+  when pasting it into the Supabase SQL editor.
+- **Use long, unique passwords** for the two accounts. They are the lock on
+  the events.
+- The page sets a content security policy: it runs only its own scripts,
+  loads only its own styles and fonts, and connects only to Supabase.
+- If the publishable key ever needs replacing, create a new one under
+  **Project Settings → API Keys**, put it in `config.js`, and delete the old
+  one.
+
 ## Step 1: create the database (about 10 minutes)
 
 Supabase's menus change now and then; the names below may differ slightly.
