@@ -1394,6 +1394,18 @@ if(!window.supabase || !window.supabase.createClient){
     }, 0);
   });
   /* Keeps the page itself available without a connection. */
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+  if("serviceWorker" in navigator){
+    /* When a newer version of the page takes over, load it straight away
+       (unless something is being typed), so nobody stays on an old version. */
+    var hadWorker = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(!hadWorker || reloaded || dlg.open) return;
+      reloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(function(reg){
+      document.addEventListener("visibilitychange", function(){if(!document.hidden) reg.update().catch(function(){});});
+    }).catch(function(){});
+  }
 }
 })();
