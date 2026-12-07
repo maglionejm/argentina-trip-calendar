@@ -2,6 +2,7 @@
 # They must never be committed: this repository is public.
 argentina-trip-events*.json
 *.backup.json
+*.ics
 
 # Anything holding credentials. The only key that belongs in this repository
 # is the publishable one in config.js.

@@ -7,6 +7,28 @@ location, booking reference and notes.
 - The page is a static site hosted on GitHub Pages.
 - The events live in a free Supabase database, behind a sign-in.
 
+## What each event can do
+
+- **Address.** Tap it to open the place in Google Maps; **Directions** starts
+  a route from where you are.
+- **Booking reference.** **Copy** puts it on the clipboard for check-in forms.
+- **Link and cost.** A booking page or ticket link, and what it cost in ARS,
+  USD or EUR. **All events** adds the costs up.
+- **Details.** Web addresses and phone numbers in the text become links, so a
+  phone number can be called with one tap.
+- **Flights.** A title with a flight number, such as `AR 1672 to Bariloche`,
+  gets a **Flight status** link.
+- **Add to calendar** saves the event as a file for the phone's own calendar
+  (times are Argentina time). **Calendar file** at the bottom does the same
+  for every event at once.
+- **Share** sends the event's details through WhatsApp, mail or any other app
+  on the phone. **Duplicate** starts a new event from an existing one.
+- **Undo.** Deleting shows an **Undo** button for a few seconds.
+
+The page also shows what is next, searches and filters under **All events**,
+and keeps a copy of the events on the phone so they can be read with no
+connection (changes need a connection).
+
 ## What is private and what is not
 
 - **The page address is public.** GitHub only offers private Pages sites to
@@ -57,6 +79,12 @@ Supabase's menus change now and then; the names below may differ slightly.
    **anon public** key) into `config.js`.
    Do not use the `secret` or `service_role` key.
 
+### Already set up before links and costs existed?
+
+Open **SQL Editor**, paste the contents of `upgrade-1.sql` and run it. Nothing
+already saved is touched. Until then the calendar works as before and simply
+does not offer the link and cost fields.
+
 ## Step 2: publish on GitHub Pages
 
 1. Create a new **public** repository on GitHub, for example `argentina-trip`.
@@ -85,6 +113,12 @@ Supabase's menus change now and then; the names below may differ slightly.
 - **Backups.** **Export events** at the bottom of the page downloads all
   events as a file. **Import events** adds the events from such a file, so
   importing the same file twice creates duplicates.
+- **On the phone's home screen.** In Safari use **Share → Add to Home
+  Screen**; in Chrome use **⋮ → Add to Home screen**. It then opens like an
+  app. The first time, sign in again there.
+- **The copy kept on the phone.** After signing in, the events are also stored
+  on that phone so they can be read without a connection. **Sign out** removes
+  that copy, so sign out on any phone that is not yours.
 - **Language.** The page is in English and Spanish. It starts in the phone's
   language; the button at the top switches it and the choice is remembered on
   that device.

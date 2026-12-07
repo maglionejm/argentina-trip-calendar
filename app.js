@@ -23,21 +23,31 @@ var I18N = {
     "tab.dec":"December",
     "tab.jan":"January",
     "tab.all":"All events",
+    "today":"Today",
+    "next.label":"Next up",
+    "next.today":"Today",
+    "next.tomorrow":"Tomorrow",
+    "next.inDays":"In {n} days",
     "status.loading":"Loading events…",
+    "status.connecting":"Connecting…",
     "status.loadFail":"Couldn’t load the events. Check your connection, then reload the page.",
+    "status.offline":"No connection. Showing the copy saved {d}. Changes have to wait until you’re back online.",
     "status.sync":"Changes sync between your devices.",
     "status.exported1":"Exported 1 event.",
     "status.exportedN":"Exported {n} events.",
     "status.imported1":"Imported 1 event.",
     "status.importedN":"Imported {n} events.",
     "status.importedSkip":"Imported {n}. Skipped {m} that fall outside December 2026 to January 2027.",
+    "status.ics":"Saved a calendar file. Open it to add the events to your phone’s calendar.",
+    "status.restored":"The event is back.",
     "import.none":"That file has no events for December 2026 or January 2027.",
     "import.bad":"That file isn’t an events export from this calendar. Nothing was imported.",
     "import.read":"Couldn’t read that file. Nothing was imported.",
     "foot.signedIn":"Signed in as",
-    "foot.help":"Export saves a backup file. Import adds the events from a backup file.",
+    "foot.help":"Export saves a backup file. Import adds the events from a backup file. Calendar file puts every event in your phone’s calendar.",
     "foot.export":"Export events",
     "foot.import":"Import events",
+    "foot.ics":"Calendar file",
     "foot.signOut":"Sign out",
     "dlg.add":"Add event",
     "dlg.edit":"Edit event",
@@ -51,46 +61,72 @@ var I18N = {
     "f.starts":"Starts",
     "f.startsHint":"(Argentina time)",
     "f.ends":"Ends",
-    "f.location":"Location",
+    "f.location":"Address or place",
+    "f.locationHint":"(opens in Google Maps)",
     "f.locationPh":"Aeroparque Jorge Newbery, Buenos Aires",
+    "f.url":"Link",
+    "f.urlHint":"(booking page, tickets, menu)",
     "f.ref":"Booking reference",
     "f.optional":"(optional)",
+    "f.cost":"Cost",
+    "f.currency":"Currency",
     "f.notes":"Details",
-    "f.notesPh":"Terminal, what to bring, who to meet…",
+    "f.notesPh":"Terminal, what to bring, phone numbers…",
     "f.cancel":"Cancel",
     "f.save":"Save event",
     "f.saving":"Saving…",
+    "f.delete":"Delete",
     "err.title":"Give the event a title.",
     "err.date":"Choose a date.",
     "err.range":"Choose a date between 1 December 2026 and 31 January 2027.",
     "err.endBefore":"The last day is before the start date. Choose a later day or clear it.",
     "err.endRange":"The last day has to be 31 January 2027 or earlier.",
+    "err.url":"The link doesn’t look like a web address. It should start with https://.",
+    "err.cost":"The cost has to be a number, for example 45000 or 120.50.",
     "err.denied.save":"This account isn’t on the calendar’s allowed list, so the event wasn’t saved. Check the emails in setup.sql.",
     "err.denied.delete":"This account isn’t on the calendar’s allowed list, so the event wasn’t deleted. Check the emails in setup.sql.",
     "err.net.save":"Couldn’t save the event. Check your connection and try again.",
     "err.net.delete":"Couldn’t delete the event. Check your connection and try again.",
     "day.aria":"Events on {d}",
+    "day.prev":"Previous day",
+    "day.next":"Next day",
     "day.empty":"Nothing planned yet. Add a flight, a booking or something to do.",
+    "day.emptyOffline":"Nothing planned for this day.",
     "day.addOn":"Add event on {d}",
     "cell.today":", today",
     "cell.n0":"no events",
     "cell.n1":"1 event",
     "cell.nN":"{n} events",
     "cell.more":"and {n} more",
-    "ev.maps":"Open in Maps",
-    "ev.ref":"Booking reference: ",
-    "ev.delQ":"Delete this event?",
-    "ev.del":"Delete",
-    "ev.keep":"Keep",
+    "ev.maps":"Open {d} in Google Maps",
+    "ev.directions":"Directions",
+    "ev.ref":"Booking reference",
+    "ev.copy":"Copy",
+    "ev.copied":"Copied {d}.",
+    "ev.link":"Link",
+    "ev.cost":"Cost",
+    "ev.flight":"Flight status {d}",
     "ev.edit":"Edit",
+    "ev.dup":"Duplicate",
+    "ev.cal":"Add to calendar",
+    "ev.share":"Share",
+    "ev.del":"Delete",
     "ev.editAria":"Edit {d}",
     "ev.delAria":"Delete {d}",
     "ev.untitled":"Untitled event",
+    "toast.deleted":"Deleted “{d}”.",
+    "toast.undo":"Undo",
     "when.dates":"{a} to {b}",
     "when.times":"{a} to {b}",
     "when.allDay":"All day",
     "when.fromFirst":"from {d} on the first day",
     "all.aria":"All events",
+    "all.search":"Search events",
+    "all.searchPh":"Search title, place, notes",
+    "all.filter":"Show one type",
+    "all.allTypes":"All",
+    "all.none":"No events match. Clear the search or choose All.",
+    "all.total":"Total cost",
     "all.empty":"No events yet. Everything you add will be listed here in date order.",
     "all.show":"Show this day in the calendar",
     "type.activity":"Activity","type.flight":"Flight","type.stay":"Stay",
@@ -120,21 +156,31 @@ var I18N = {
     "tab.dec":"Diciembre",
     "tab.jan":"Enero",
     "tab.all":"Todos los eventos",
+    "today":"Hoy",
+    "next.label":"Lo próximo",
+    "next.today":"Hoy",
+    "next.tomorrow":"Mañana",
+    "next.inDays":"En {n} días",
     "status.loading":"Cargando eventos…",
+    "status.connecting":"Conectando…",
     "status.loadFail":"No se pudieron cargar los eventos. Revisar la conexión y recargar la página.",
+    "status.offline":"Sin conexión. Se muestra la copia guardada el {d}. Los cambios tienen que esperar a que vuelva la conexión.",
     "status.sync":"Los cambios se sincronizan entre los dispositivos.",
     "status.exported1":"Se exportó 1 evento.",
     "status.exportedN":"Se exportaron {n} eventos.",
     "status.imported1":"Se importó 1 evento.",
     "status.importedN":"Se importaron {n} eventos.",
     "status.importedSkip":"Importados: {n}. Omitidos: {m}, por estar fuera de diciembre de 2026 a enero de 2027.",
+    "status.ics":"Se guardó un archivo de calendario. Al abrirlo, los eventos se agregan al calendario del teléfono.",
+    "status.restored":"El evento volvió a su lugar.",
     "import.none":"Ese archivo no tiene eventos de diciembre de 2026 ni de enero de 2027.",
     "import.bad":"Ese archivo no es una exportación de este calendario. No se importó nada.",
     "import.read":"No se pudo leer ese archivo. No se importó nada.",
     "foot.signedIn":"Sesión iniciada como",
-    "foot.help":"Exportar guarda un archivo de respaldo. Importar agrega los eventos de un archivo de respaldo.",
+    "foot.help":"Exportar guarda un archivo de respaldo. Importar agrega los eventos de un archivo de respaldo. Archivo de calendario pasa todos los eventos al calendario del teléfono.",
     "foot.export":"Exportar eventos",
     "foot.import":"Importar eventos",
+    "foot.ics":"Archivo de calendario",
     "foot.signOut":"Cerrar sesión",
     "dlg.add":"Agregar evento",
     "dlg.edit":"Editar evento",
@@ -148,46 +194,72 @@ var I18N = {
     "f.starts":"Empieza",
     "f.startsHint":"(hora de Argentina)",
     "f.ends":"Termina",
-    "f.location":"Lugar",
+    "f.location":"Dirección o lugar",
+    "f.locationHint":"(se abre en Google Maps)",
     "f.locationPh":"Aeroparque Jorge Newbery, Buenos Aires",
+    "f.url":"Enlace",
+    "f.urlHint":"(página de la reserva, entradas, menú)",
     "f.ref":"Código de reserva",
     "f.optional":"(opcional)",
+    "f.cost":"Costo",
+    "f.currency":"Moneda",
     "f.notes":"Detalles",
-    "f.notesPh":"Terminal, qué llevar, con quién encontrarse…",
+    "f.notesPh":"Terminal, qué llevar, teléfonos…",
     "f.cancel":"Cancelar",
     "f.save":"Guardar evento",
     "f.saving":"Guardando…",
+    "f.delete":"Borrar",
     "err.title":"Falta el título del evento.",
     "err.date":"Falta la fecha.",
     "err.range":"La fecha tiene que estar entre el 1 de diciembre de 2026 y el 31 de enero de 2027.",
     "err.endBefore":"El último día es anterior a la fecha de inicio. Elegir un día posterior o dejarlo vacío.",
     "err.endRange":"El último día tiene que ser el 31 de enero de 2027 o antes.",
+    "err.url":"El enlace no parece una dirección web. Tiene que empezar con https://.",
+    "err.cost":"El costo tiene que ser un número, por ejemplo 45000 o 120,50.",
     "err.denied.save":"Esta cuenta no está en la lista de permitidos del calendario, así que el evento no se guardó. Revisar los correos en setup.sql.",
     "err.denied.delete":"Esta cuenta no está en la lista de permitidos del calendario, así que el evento no se borró. Revisar los correos en setup.sql.",
     "err.net.save":"No se pudo guardar el evento. Revisar la conexión y volver a intentar.",
     "err.net.delete":"No se pudo borrar el evento. Revisar la conexión y volver a intentar.",
     "day.aria":"Eventos del {d}",
+    "day.prev":"Día anterior",
+    "day.next":"Día siguiente",
     "day.empty":"Todavía no hay nada planeado. Se puede agregar un vuelo, una reserva o una actividad.",
+    "day.emptyOffline":"No hay nada planeado para este día.",
     "day.addOn":"Agregar evento el {d}",
     "cell.today":", hoy",
     "cell.n0":"sin eventos",
     "cell.n1":"1 evento",
     "cell.nN":"{n} eventos",
     "cell.more":"y {n} más",
-    "ev.maps":"Abrir en Maps",
-    "ev.ref":"Código de reserva: ",
-    "ev.delQ":"¿Borrar este evento?",
-    "ev.del":"Borrar",
-    "ev.keep":"Conservar",
+    "ev.maps":"Abrir {d} en Google Maps",
+    "ev.directions":"Cómo llegar",
+    "ev.ref":"Código de reserva",
+    "ev.copy":"Copiar",
+    "ev.copied":"Se copió {d}.",
+    "ev.link":"Enlace",
+    "ev.cost":"Costo",
+    "ev.flight":"Estado del vuelo {d}",
     "ev.edit":"Editar",
+    "ev.dup":"Duplicar",
+    "ev.cal":"Agregar al calendario",
+    "ev.share":"Compartir",
+    "ev.del":"Borrar",
     "ev.editAria":"Editar {d}",
     "ev.delAria":"Borrar {d}",
     "ev.untitled":"Evento sin título",
+    "toast.deleted":"Se borró «{d}».",
+    "toast.undo":"Deshacer",
     "when.dates":"{a} al {b}",
     "when.times":"{a} a {b}",
     "when.allDay":"Todo el día",
     "when.fromFirst":"desde las {d} el primer día",
     "all.aria":"Todos los eventos",
+    "all.search":"Buscar eventos",
+    "all.searchPh":"Buscar por título, lugar o notas",
+    "all.filter":"Mostrar un solo tipo",
+    "all.allTypes":"Todos",
+    "all.none":"Ningún evento coincide. Borrar la búsqueda o elegir Todos.",
+    "all.total":"Costo total",
     "all.empty":"Todavía no hay eventos. Todo lo que se agregue aparece acá en orden de fecha.",
     "all.show":"Mostrar este día en el calendario",
     "type.activity":"Actividad","type.flight":"Vuelo","type.stay":"Alojamiento",
@@ -213,14 +285,22 @@ var NAMES = {
   }
 };
 
-var lang = "en";
-try{
-  var savedLang = localStorage.getItem("trip-lang");
-  if(savedLang === "en" || savedLang === "es") lang = savedLang;
-  else if(/^es/i.test(navigator.language || "")) lang = "es";
-}catch(e){
-  if(/^es/i.test(navigator.language || "")) lang = "es";
+/* Small, device-only settings. Reading or writing can fail in private
+   windows, so every call is guarded. */
+function store(key, value){
+  try{
+    if(value === undefined) return localStorage.getItem(key);
+    if(value === null) localStorage.removeItem(key); else localStorage.setItem(key, value);
+  }catch(e){}
+  return null;
 }
+
+var lang = "en";
+(function(){
+  var saved = store("trip-lang");
+  if(saved === "en" || saved === "es") lang = saved;
+  else if(/^es/i.test(navigator.language || "")) lang = "es";
+})();
 function t(key, vars){
   var s = I18N[lang][key];
   if(s == null) s = I18N.en[key] != null ? I18N.en[key] : key;
@@ -235,20 +315,26 @@ var MONTHS = {
   jan:{y:2027,m:0}
 };
 var TYPES = ["activity","flight","stay","food","transport","other"];
+var CURRENCIES = ["ARS","USD","EUR"];
 var HOLIDAYS = {"2026-12-07":1,"2026-12-08":1,"2026-12-25":1,"2027-01-01":1};
 function holiday(date){return HOLIDAYS[date] ? t("hol." + date) : "";}
 var FIRST = "2026-12-01", LAST = "2027-01-31";
-var DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{2}:\d{2}$/;
+var DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{2}:\d{2}$/, URL_RE = /^https?:\/\/[^\s]+$/i;
 
 var events = [];
 var loaded = false;
-var pendingDelete = null;
+var visible = false;      /* the calendar (not the sign-in box) is on screen */
+var extras = store("trip-extras") === "1";   /* the database has the link and cost columns */
+var cacheAt = 0;
 var editingId = null;
 var saving = false;
+var filterText = "", filterType = "";
 
 function pad(n){return (n < 10 ? "0" : "") + n;}
 function iso(y,m,d){return y + "-" + pad(m + 1) + "-" + pad(d);}
 function parse(s){var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]);}
+function addDays(s, n){var d = parse(s); d.setDate(d.getDate() + n); return iso(d.getFullYear(), d.getMonth(), d.getDate());}
+function daysBetween(a, b){return Math.round((parse(b) - parse(a)) / 86400000);}
 function capital(s){return s.charAt(0).toUpperCase() + s.slice(1);}
 function monthName(m){return capital(NAMES[lang].months[m]);}
 function longDate(s){
@@ -258,24 +344,32 @@ function longDate(s){
     : n.days[d.getDay()] + " " + d.getDate() + " " + n.months[d.getMonth()];
 }
 function shortDate(s){var d = parse(s); return d.getDate() + " " + NAMES[lang].short[d.getMonth()];}
+function money(amount, currency){
+  var n;
+  try{n = new Intl.NumberFormat(lang === "es" ? "es-AR" : "en-US", {maximumFractionDigits:2}).format(amount);}
+  catch(e){n = String(amount);}
+  return (currency || "ARS") + " " + n;
+}
 
-/* "Today" is the date in Argentina, whatever the device's own time zone. */
-function argentinaToday(){
+/* The date and time in Argentina, whatever the device's own time zone. */
+function argentinaNow(){
   var now = new Date();
   try{
-    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Argentina/Buenos_Aires", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(now);
+    var parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Argentina/Buenos_Aires", hourCycle:"h23",
+      year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit"}).formatToParts(now);
     var o = {};
     parts.forEach(function(p){o[p.type] = p.value;});
-    if(o.year && o.month && o.day) return o.year + "-" + o.month + "-" + o.day;
+    if(o.year && o.month && o.day) return {date:o.year + "-" + o.month + "-" + o.day, time:(o.hour || "00") + ":" + (o.minute || "00")};
   }catch(e){}
-  return iso(now.getFullYear(), now.getMonth(), now.getDate());
+  return {date:iso(now.getFullYear(), now.getMonth(), now.getDate()), time:pad(now.getHours()) + ":" + pad(now.getMinutes())};
 }
-var todayIso = argentinaToday();
+var todayIso = argentinaNow().date;
 var selected = (todayIso >= FIRST && todayIso <= LAST) ? todayIso : FIRST;
 var view = selected.slice(0,7) === "2027-01" ? "jan" : "dec";
 function refreshToday(){
-  var d = argentinaToday();
-  if(d !== todayIso){todayIso = d; render();}
+  var d = argentinaNow().date;
+  if(d !== todayIso) todayIso = d;
+  if(visible) render();
 }
 setInterval(refreshToday, 60000);
 
@@ -304,6 +398,9 @@ function normalize(id, d){
   var date = DATE_RE.test(d.date) ? d.date : "";
   if(!date) return null;
   var end = DATE_RE.test(d.endDate) && d.endDate > date ? d.endDate : "";
+  var cost = d.cost === "" || d.cost == null ? null : Number(d.cost);
+  if(cost !== null && !(isFinite(cost) && cost >= 0)) cost = null;
+  var url = str(d.url, 500);
   return {
     id:id,
     title:str(d.title,120),
@@ -313,17 +410,21 @@ function normalize(id, d){
     start:TIME_RE.test(d.start) ? d.start : "",
     end:TIME_RE.test(d.end) ? d.end : "",
     location:str(d.location,200),
+    url:URL_RE.test(url) ? url : "",
     ref:str(d.ref,80),
+    cost:cost,
+    currency:cost !== null && CURRENCIES.indexOf(d.currency) >= 0 ? d.currency : (cost !== null ? "ARS" : ""),
     notes:str(d.notes,2000)
   };
 }
 function titleOf(e){return e.title || t("ev.untitled");}
 function inRange(e){return e.date >= FIRST && e.date <= LAST && (!e.endDate || e.endDate <= LAST);}
 function sortKey(e){return (e.allDay || !e.start ? "00:00" : e.start) + e.title.toLowerCase();}
-function eventsOn(date){
-  return events.filter(function(e){return e.date <= date && date <= (e.endDate || e.date);})
+function byDay(list, date){
+  return list.filter(function(e){return e.date <= date && date <= (e.endDate || e.date);})
     .sort(function(a,b){return sortKey(a) < sortKey(b) ? -1 : 1;});
 }
+function eventsOn(date){return byDay(events, date);}
 function whenText(e, forDate){
   var parts = [];
   if(e.endDate) parts.push(t("when.dates", {a:shortDate(e.date), b:shortDate(e.endDate)}));
@@ -335,8 +436,18 @@ function whenText(e, forDate){
   }
   return parts.join(", ");
 }
+function mapsUrl(place){return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);}
+function directionsUrl(place){return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place);}
+function hostOf(url){
+  try{return new URL(url).hostname.replace(/^www\./, "");}catch(e){return url;}
+}
+function flightNumber(e){
+  if(e.type !== "flight") return "";
+  var m = /\b([A-Z]{2}|[A-Z]\d|\d[A-Z]) ?(\d{3,4})\b/.exec(e.title);
+  return m ? m[1] + m[2] : "";
+}
 
-/* ---------- rendering ---------- */
+/* ---------- small helpers for the page ---------- */
 var main = document.getElementById("main");
 var statusEl = document.getElementById("status");
 var statusNow = ["status.loading", null];
@@ -345,6 +456,113 @@ function setStatus(key, vars){
   statusEl.textContent = t(key, vars);
 }
 
+var toastEl = document.getElementById("toast"), toastMsg = document.getElementById("toastMsg");
+var toastAct = document.getElementById("toastAct"), toastTimer = null, toastFn = null;
+function toast(text, actionLabel, fn){
+  clearTimeout(toastTimer);
+  toastMsg.textContent = text;
+  toastFn = fn || null;
+  toastAct.hidden = !fn;
+  toastAct.textContent = actionLabel || "";
+  toastEl.hidden = false;
+  toastTimer = setTimeout(hideToast, fn ? 8000 : 3000);
+}
+function hideToast(){clearTimeout(toastTimer); toastEl.hidden = true; toastFn = null;}
+toastAct.addEventListener("click", function(){var fn = toastFn; hideToast(); if(fn) fn();});
+
+function download(name, text, mime){
+  var blob = new Blob([text], {type:mime});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
+}
+
+/* Notes: web addresses and phone numbers become links. */
+function linkify(text){
+  var frag = document.createDocumentFragment();
+  var re = /(https?:\/\/[^\s<>"]+)|(\+?\d[\d ().-]{6,}\d)/g, last = 0, m;
+  while((m = re.exec(text))){
+    var hit = m[0], href = null, tail = "";
+    if(m[1]){
+      var cut = /[.,;:!?)\]]+$/.exec(hit);
+      if(cut){tail = cut[0]; hit = hit.slice(0, -tail.length);}
+      href = hit;
+    } else {
+      var digits = hit.replace(/[^\d+]/g, "");
+      if(digits.replace(/\D/g, "").length >= 8) href = "tel:" + digits;
+    }
+    if(!href) continue;
+    if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+    frag.appendChild(m[1] ? h("a",{href:href,target:"_blank",rel:"noopener noreferrer"},hit) : h("a",{href:href},hit));
+    if(tail) frag.appendChild(document.createTextNode(tail));
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+  return frag;
+}
+
+/* ---------- calendar files (.ics) ---------- */
+function icsText(s){return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");}
+function icsFold(line){
+  var out = [];
+  while(line.length > 70){out.push(line.slice(0, 70)); line = " " + line.slice(70);}
+  out.push(line);
+  return out.join("\r\n");
+}
+/* Argentina is three hours behind UTC all year. */
+function icsUtc(date, time){
+  var p = date.split("-"), q = time.split(":");
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], +q[0] + 3, +q[1]));
+  return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + "00Z";
+}
+function icsEvent(e){
+  var lines = ["BEGIN:VEVENT", "UID:" + e.id + "@argentina-trip-calendar",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"];
+  var lastDay = e.endDate || e.date;
+  /* A stay with a check-in time but no end time covers its days whole. */
+  if(e.allDay || !e.start || (e.endDate && !e.end)){
+    lines.push("DTSTART;VALUE=DATE:" + e.date.replace(/-/g, ""));
+    lines.push("DTEND;VALUE=DATE:" + addDays(lastDay, 1).replace(/-/g, ""));
+  } else {
+    var endTime = e.end;
+    if(!endTime){
+      var hrs = +e.start.slice(0, 2) + 1;
+      endTime = hrs > 23 ? "23:59" : pad(hrs) + e.start.slice(2);
+    }
+    if(lastDay === e.date && endTime <= e.start) lastDay = addDays(lastDay, 1);   /* runs past midnight */
+    lines.push("DTSTART:" + icsUtc(e.date, e.start));
+    lines.push("DTEND:" + icsUtc(lastDay, endTime));
+  }
+  lines.push("SUMMARY:" + icsText(titleOf(e)));
+  if(e.location) lines.push("LOCATION:" + icsText(e.location));
+  var desc = [];
+  if(e.ref) desc.push(t("ev.ref") + ": " + e.ref);
+  if(e.cost !== null) desc.push(t("ev.cost") + ": " + money(e.cost, e.currency));
+  if(e.url) desc.push(e.url);
+  if(e.notes) desc.push(e.notes);
+  if(desc.length) lines.push("DESCRIPTION:" + icsText(desc.join("\n")));
+  if(e.url) lines.push("URL:" + e.url);
+  lines.push("END:VEVENT");
+  return lines.map(icsFold).join("\r\n");
+}
+function icsFile(list){
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//argentina-trip-calendar//EN", "CALSCALE:GREGORIAN"]
+    .concat(list.map(icsEvent)).concat(["END:VCALENDAR", ""]).join("\r\n");
+}
+function shareText(e){
+  var lines = [titleOf(e), longDate(e.date) + (whenText(e, null) ? ", " + whenText(e, null) : "")];
+  if(e.location) lines.push(e.location, mapsUrl(e.location));
+  if(e.ref) lines.push(t("ev.ref") + ": " + e.ref);
+  if(e.url) lines.push(e.url);
+  if(e.notes) lines.push(e.notes);
+  return lines.join("\n");
+}
+
+/* ---------- rendering ---------- */
 var gateNow = ["gate.connecting", false];
 
 function applyLang(){
@@ -356,23 +574,53 @@ function applyLang(){
   var langBtn = document.getElementById("langBtn");
   langBtn.textContent = t("lang.other");
   langBtn.setAttribute("lang", lang === "es" ? "en" : "es");
-  f.Type.textContent = "";
-  TYPES.forEach(function(k){f.Type.appendChild(h("option",{value:k},t("type." + k)));});
+  buildTypeChips();
   statusEl.textContent = t(statusNow[0], statusNow[1]);
   gateMsg.textContent = t(gateNow[0]);
   lErr.hidden = true;
+  hideToast();
   render();
 }
+
+function canEdit(){return !!session;}
 
 function render(){
   document.querySelectorAll(".tabs button").forEach(function(b){
     b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false");
   });
-  document.getElementById("addTop").hidden = !session;
+  var edit = visible && canEdit();
+  document.getElementById("addTop").hidden = !edit;
+  document.getElementById("fab").hidden = !edit;
+  document.getElementById("importBtn").hidden = !edit;
+  document.getElementById("allCount").textContent = events.length ? String(events.length) : "";
+  document.getElementById("todayBtn").hidden = !(todayIso >= FIRST && todayIso <= LAST) || (view !== "all" && selected === todayIso);
+  renderNext();
   main.textContent = "";
-  if(!session) return;
+  if(!visible) return;
   if(view === "all") main.appendChild(renderAll());
   else main.appendChild(h("div",{class:"cols"}, renderMonth(MONTHS[view]), renderDay()));
+}
+
+/* The strip under the header: the next thing happening. */
+function renderNext(){
+  var box = document.getElementById("nextUp");
+  var now = argentinaNow();
+  var next = events.filter(function(e){
+    if(e.date > now.date) return true;
+    if(e.date < now.date) return false;
+    return e.allDay || !e.start || (e.end || e.start) >= now.time;
+  }).sort(function(a,b){return (a.date + sortKey(a)) < (b.date + sortKey(b)) ? -1 : 1;})[0];
+  if(!visible || !next){box.hidden = true; return;}
+  var gap = daysBetween(now.date, next.date);
+  var rel = gap === 0 ? t("next.today") : gap === 1 ? t("next.tomorrow") : t("next.inDays", {n:gap});
+  var detail = (gap > 1 ? shortDate(next.date) : "") + (!next.allDay && next.start ? (gap > 1 ? ", " : "") + next.start : "");
+  box.textContent = "";
+  box.className = "next t-" + next.type;
+  box.appendChild(h("span",{class:"micro"},t("next.label")));
+  box.appendChild(h("span",{class:"next-title"},titleOf(next)));
+  box.appendChild(h("span",{class:"next-when"},rel + (detail ? " · " + detail : "")));
+  box.hidden = false;
+  box.onclick = function(){goTo(next.date); scrollToPanel(true);};
 }
 
 function renderMonth(mo){
@@ -383,7 +631,7 @@ function renderMonth(mo){
   NAMES[lang].weekdays.forEach(function(w){wd.appendChild(h("div",null,w));});
   sec.appendChild(wd);
 
-  var grid = h("div",{class:"grid"});
+  var grid = h("div",{class:"grid",onkeydown:gridKeys});
   var lead = (new Date(mo.y, mo.m, 1).getDay() + 6) % 7;
   var days = new Date(mo.y, mo.m + 1, 0).getDate();
   var i;
@@ -397,25 +645,23 @@ function renderCell(date, n){
   var evs = eventsOn(date);
   var dow = parse(date).getDay();
   var hol = holiday(date);
-  var cls = "cell" + (dow === 0 || dow === 6 ? " weekend" : "") +
-    (date === todayIso ? " today" : "") + (date === selected ? " selected" : "");
+  var cls = "cell" + (dow === 0 || dow === 6 ? " weekend" : "") + (hol ? " holiday" : "") +
+    (date < todayIso ? " past" : "") + (date === todayIso ? " today" : "") + (date === selected ? " selected" : "");
   var label = longDate(date) + (date === todayIso ? t("cell.today") : "") +
     ", " + (evs.length === 0 ? t("cell.n0") : evs.length === 1 ? t("cell.n1") : t("cell.nN", {n:evs.length})) +
     (hol ? ". " + hol : "");
-  var cell = h("button",{type:"button",class:cls,"aria-label":label,"aria-pressed":date === selected ? "true" : "false",
-    onclick:function(){selected = date; pendingDelete = null; render(); focusCell(date);}});
+  var cell = h("button",{type:"button",class:cls,"aria-label":label,"aria-pressed":date === selected ? "true" : "false",title:hol || null,
+    onclick:function(){selectDay(date, true); scrollToPanel(false);}});
   cell.dataset.date = date;
-  var head = h("span",{class:"cell-head"}, h("span",{class:"num"},String(n)));
-  if(hol) head.appendChild(h("span",{class:"hol",title:hol}));
-  cell.appendChild(head);
+  cell.appendChild(h("span",{class:"cell-head"}, h("span",{class:"num"},String(n))));
   evs.slice(0,2).forEach(function(e){
     cell.appendChild(h("span",{class:"chip t-" + e.type}, (!e.allDay && e.start && e.date === date ? e.start + " " : "") + titleOf(e)));
   });
   if(evs.length > 2) cell.appendChild(h("span",{class:"more"}, t("cell.more", {n:evs.length - 2})));
   if(evs.length){
-    var dots = h("span",{class:"dots"});
-    evs.slice(0,4).forEach(function(e){dots.appendChild(h("span",{class:"dot t-" + e.type}));});
-    cell.appendChild(dots);
+    var ticks = h("span",{class:"ticks"});
+    evs.slice(0,3).forEach(function(e){ticks.appendChild(h("span",{class:"tick t-" + e.type}));});
+    cell.appendChild(ticks);
   }
   return cell;
 }
@@ -423,21 +669,47 @@ function focusCell(date){
   var el = main.querySelector('.cell[data-date="' + date + '"]');
   if(el) el.focus({preventScroll:true});
 }
+function selectDay(date, focus){
+  if(date < FIRST || date > LAST) return;
+  selected = date;
+  view = date.slice(0,7) === "2027-01" ? "jan" : "dec";
+  render();
+  if(focus) focusCell(date);
+}
+function gridKeys(ev){
+  var step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7}[ev.key];
+  if(!step) return;
+  ev.preventDefault();
+  selectDay(addDays(selected, step), true);
+}
+/* On a phone the day's events sit below the month, so bring them into view. */
+function scrollToPanel(always){
+  var panel = main.querySelector(".panel");
+  if(!panel || !window.matchMedia("(max-width:900px)").matches) return;
+  var top = panel.getBoundingClientRect().top;
+  if(!always && top < window.innerHeight - 160) return;
+  var calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  panel.scrollIntoView({behavior:calm ? "auto" : "smooth", block:"start"});
+}
 
 function renderDay(){
   var evs = eventsOn(selected);
   var hol = holiday(selected);
   var panel = h("aside",{class:"panel","aria-label":t("day.aria", {d:longDate(selected)})});
-  panel.appendChild(h("h2",null,longDate(selected)));
+  panel.appendChild(h("div",{class:"panel-head"},
+    h("h2",null,longDate(selected)),
+    h("div",{class:"steps"},
+      h("button",{type:"button",class:"step","aria-label":t("day.prev"),disabled:selected <= FIRST,onclick:function(){selectDay(addDays(selected, -1), false);}},"‹"),
+      h("button",{type:"button",class:"step","aria-label":t("day.next"),disabled:selected >= LAST,onclick:function(){selectDay(addDays(selected, 1), false);}},"›"))));
   if(hol) panel.appendChild(h("p",{class:"holiday-note"},hol));
   if(evs.length){
     var ul = h("ul",{class:"ev-list"});
     evs.forEach(function(e){ul.appendChild(renderEvent(e, selected));});
     panel.appendChild(ul);
   } else {
-    panel.appendChild(h("p",{class:"empty"}, loaded ? t("day.empty") : t("status.loading")));
+    panel.appendChild(h("p",{class:"empty"}, !loaded ? t("status.loading") : canEdit() ? t("day.empty") : t("day.emptyOffline")));
   }
-  panel.appendChild(h("button",{type:"button",class:"btn primary",onclick:function(){openEditor(null, selected);}}, t("day.addOn", {d:shortDate(selected)})));
+  if(canEdit()) panel.appendChild(h("button",{type:"button",class:"btn primary",onclick:function(){openEditor(null, selected);}}, t("day.addOn", {d:shortDate(selected)})));
   return panel;
 }
 
@@ -445,87 +717,183 @@ function renderEvent(e, forDate){
   var li = h("li",{class:"ev t-" + e.type});
   var when = whenText(e, forDate);
   var name = titleOf(e);
-  li.appendChild(h("div",{class:"ev-when"}, h("span",{class:"ev-type"},t("type." + e.type)), when ? ", " + when : ""));
+  li.appendChild(h("div",{class:"ev-when"}, h("span",{class:"micro ev-type"},t("type." + e.type)), when ? h("span",null,when) : null));
   li.appendChild(h("p",{class:"ev-title"},name));
   if(e.location){
-    li.appendChild(h("p",{class:"ev-line"}, e.location + " ",
-      h("a",{href:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.location),target:"_blank",rel:"noopener noreferrer"},t("ev.maps"))));
+    li.appendChild(h("p",{class:"ev-line ev-place"},
+      h("a",{href:mapsUrl(e.location),target:"_blank",rel:"noopener noreferrer","aria-label":t("ev.maps", {d:e.location})},e.location),
+      h("a",{class:"pill",href:directionsUrl(e.location),target:"_blank",rel:"noopener noreferrer"},t("ev.directions"))));
   }
-  if(e.ref) li.appendChild(h("p",{class:"ev-line"},t("ev.ref") + e.ref));
-  if(e.notes) li.appendChild(h("p",{class:"ev-line notes"},e.notes));
+  var flight = flightNumber(e);
+  if(flight){
+    li.appendChild(h("p",{class:"ev-line"},
+      h("a",{href:"https://www.google.com/search?q=" + encodeURIComponent(flight + " flight status"),target:"_blank",rel:"noopener noreferrer"},t("ev.flight", {d:flight}))));
+  }
+  if(e.ref){
+    li.appendChild(h("p",{class:"ev-line ev-ref"},
+      h("span",{class:"micro"},t("ev.ref")), h("span",{class:"code"},e.ref),
+      h("button",{type:"button",class:"pill",onclick:function(){copyText(e.ref);}},t("ev.copy"))));
+  }
+  if(e.url){
+    li.appendChild(h("p",{class:"ev-line"}, h("span",{class:"micro"},t("ev.link")), " ",
+      h("a",{href:e.url,target:"_blank",rel:"noopener noreferrer"},hostOf(e.url))));
+  }
+  if(e.cost !== null) li.appendChild(h("p",{class:"ev-line"}, h("span",{class:"micro"},t("ev.cost")), " ", money(e.cost, e.currency)));
+  if(e.notes) li.appendChild(h("p",{class:"ev-line notes"},linkify(e.notes)));
+
   var act = h("div",{class:"ev-actions"});
-  if(pendingDelete === e.id){
-    act.appendChild(h("span",{class:"ask"},t("ev.delQ")));
-    act.appendChild(h("button",{type:"button",class:"btn small danger",onclick:function(){removeEvent(e.id);}},t("ev.del")));
-    act.appendChild(h("button",{type:"button",class:"btn small",onclick:function(){pendingDelete = null; render();}},t("ev.keep")));
-  } else {
-    act.appendChild(h("button",{type:"button",class:"btn small","aria-label":t("ev.editAria", {d:name}),onclick:function(){openEditor(e);}},t("ev.edit")));
-    act.appendChild(h("button",{type:"button",class:"btn small danger","aria-label":t("ev.delAria", {d:name}),onclick:function(){pendingDelete = e.id; render();}},t("ev.del")));
+  if(canEdit()){
+    act.appendChild(h("button",{type:"button",class:"act","aria-label":t("ev.editAria", {d:name}),onclick:function(){openEditor(e);}},t("ev.edit")));
+    act.appendChild(h("button",{type:"button",class:"act",onclick:function(){openEditor(e, null, true);}},t("ev.dup")));
+  }
+  act.appendChild(h("button",{type:"button",class:"act",onclick:function(){
+    download("event.ics", icsFile([e]), "text/calendar");
+    setStatus("status.ics");
+  }},t("ev.cal")));
+  if(navigator.share){
+    act.appendChild(h("button",{type:"button",class:"act",onclick:function(){
+      navigator.share({title:name, text:shareText(e)}).catch(function(){});
+    }},t("ev.share")));
   }
   li.appendChild(act);
   return li;
 }
+function copyText(text){
+  var done = function(){toast(t("ev.copied", {d:text}));};
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){});
+}
 
 /* Agenda: every day on which something starts or ends, showing everything
    happening that day, so a stay appears on its first and its last day. */
+function matches(e){
+  if(filterType && e.type !== filterType) return false;
+  if(!filterText) return true;
+  var q = filterText.toLowerCase();
+  return [e.title, e.location, e.notes, e.ref, t("type." + e.type)].join(" ").toLowerCase().indexOf(q) >= 0;
+}
 function renderAll(){
   var box = h("section",{class:"all","aria-label":t("all.aria")});
   if(!events.length){
     var empty = h("div",{class:"all-empty"}, h("p",null, loaded ? t("all.empty") : t("status.loading")));
-    if(loaded) empty.appendChild(h("button",{type:"button",class:"btn primary",onclick:function(){openEditor(null, selected);}},t("add")));
+    if(loaded && canEdit()) empty.appendChild(h("button",{type:"button",class:"btn primary",onclick:function(){openEditor(null, selected);}},t("add")));
     box.appendChild(empty);
     return box;
   }
+  var list = h("div",{class:"agenda"});
+  var search = h("input",{type:"search",class:"search","aria-label":t("all.search"),placeholder:t("all.searchPh"),autocomplete:"off",
+    oninput:function(){filterText = search.value.trim(); renderAgenda(list);}});
+  search.value = filterText;
+  var chips = h("div",{class:"filters",role:"group","aria-label":t("all.filter")});
+  function chip(type, label){
+    return h("button",{type:"button",class:"filter" + (type ? " t-" + type : ""),"aria-pressed":filterType === type ? "true" : "false",
+      onclick:function(){
+        filterType = type;
+        chips.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed", "false");});
+        this.setAttribute("aria-pressed", "true");
+        renderAgenda(list);
+      }},label);
+  }
+  chips.appendChild(chip("", t("all.allTypes")));
+  TYPES.filter(function(k){return events.some(function(e){return e.type === k;});})
+    .forEach(function(k){chips.appendChild(chip(k, t("type." + k)));});
+  box.appendChild(h("div",{class:"tools"}, search, chips));
+  box.appendChild(list);
+  renderAgenda(list);
+  return box;
+}
+function renderAgenda(list){
+  list.textContent = "";
+  var shown = events.filter(matches);
+  if(!shown.length){list.appendChild(h("p",{class:"empty"},t("all.none"))); return;}
+  var totals = {};
+  shown.forEach(function(e){if(e.cost !== null) totals[e.currency] = (totals[e.currency] || 0) + e.cost;});
+  var sums = CURRENCIES.filter(function(c){return totals[c] != null;}).map(function(c){return money(totals[c], c);});
+  list.appendChild(h("p",{class:"summary"},
+    shown.length === 1 ? t("cell.n1") : t("cell.nN", {n:shown.length}),
+    sums.length ? h("span",null," · " + t("all.total") + ": " + sums.join(" + ")) : null));
   var seen = {};
-  events.forEach(function(e){seen[e.date] = 1; if(e.endDate) seen[e.endDate] = 1;});
+  shown.forEach(function(e){seen[e.date] = 1; if(e.endDate) seen[e.endDate] = 1;});
   Object.keys(seen).sort().forEach(function(d){
-    var day = h("div",{class:"all-day"});
+    var day = h("div",{class:"all-day" + (d < todayIso ? " past" : "")});
     var canShow = d >= FIRST && d <= LAST;
     day.appendChild(h("h3",null, canShow
       ? h("button",{type:"button",title:t("all.show"),onclick:function(){goTo(d);}},longDate(d))
-      : longDate(d) + " " + d.slice(0,4)));
+      : longDate(d) + " " + d.slice(0,4),
+      d === todayIso ? h("span",{class:"micro badge"},t("today")) : null));
     var ul = h("ul",{class:"ev-list"});
-    eventsOn(d).forEach(function(e){ul.appendChild(renderEvent(e, d));});
+    byDay(shown, d).forEach(function(e){ul.appendChild(renderEvent(e, d));});
     day.appendChild(ul);
-    box.appendChild(day);
+    list.appendChild(day);
   });
-  return box;
 }
 function goTo(date){
   if(date >= FIRST && date <= LAST){
     selected = date;
     view = date.slice(0,7) === "2027-01" ? "jan" : "dec";
   }
-  pendingDelete = null;
   render();
 }
 
 /* ---------- editor ---------- */
 var dlg = document.getElementById("editor");
+var form = document.getElementById("editorForm");
 var f = {};
-["Title","Type","Date","EndDate","AllDay","Start","End","Location","Ref","Notes","Err","Save","Cancel"].forEach(function(k){
+["Title","Types","Date","EndDate","AllDay","Start","End","Location","Url","Ref","Cost","Currency","Notes","Err","Save","Cancel","Delete"].forEach(function(k){
   f[k] = document.getElementById("f" + k);
 });
+function buildTypeChips(){
+  var current = getType();
+  f.Types.textContent = "";
+  TYPES.forEach(function(k){
+    f.Types.appendChild(h("label",{class:"typechip t-" + k},
+      h("input",{type:"radio",name:"fType",value:k,class:"sr"}), h("span",null,t("type." + k))));
+  });
+  setType(current || "activity");
+}
+function getType(){
+  var on = f.Types.querySelector("input:checked");
+  return on ? on.value : "";
+}
+function setType(k){
+  var el = f.Types.querySelector('input[value="' + k + '"]');
+  if(el) el.checked = true;
+}
+CURRENCIES.forEach(function(c){f.Currency.appendChild(h("option",{value:c},c));});
 function syncTimes(){document.getElementById("timeRow").hidden = f.AllDay.checked;}
 f.AllDay.addEventListener("change", syncTimes);
 f.Cancel.addEventListener("click", function(){dlg.close();});
-f.Save.addEventListener("click", submit);
-f.Title.addEventListener("keydown", function(ev){if(ev.key === "Enter"){ev.preventDefault(); submit();}});
+f.Delete.addEventListener("click", function(){
+  var e = events.filter(function(x){return x.id === editingId;})[0];
+  dlg.close();
+  if(e) removeEvent(e);
+});
+form.addEventListener("submit", function(ev){ev.preventDefault(); submit();});
+/* A stay usually ends later than it starts: keep the last day from sitting before the first. */
+f.Date.addEventListener("change", function(){
+  f.EndDate.min = f.Date.value || FIRST;
+  if(f.EndDate.value && f.EndDate.value < f.Date.value) f.EndDate.value = "";
+});
 
 function showErr(text){f.Err.textContent = text; f.Err.hidden = !text;}
-function openEditor(e, date){
-  editingId = e ? e.id : null;
-  document.getElementById("dlgTitle").textContent = t(e ? "dlg.edit" : "dlg.add");
+function openEditor(e, date, asCopy){
+  editingId = e && !asCopy ? e.id : null;
+  document.getElementById("dlgTitle").textContent = t(editingId ? "dlg.edit" : "dlg.add");
   f.Title.value = e ? e.title : "";
-  f.Type.value = e ? e.type : "activity";
+  setType(e ? e.type : "activity");
   f.Date.value = e ? e.date : (date || selected);
   f.EndDate.value = e ? e.endDate : "";
+  f.EndDate.min = f.Date.value || FIRST;
   f.AllDay.checked = e ? e.allDay : false;
   f.Start.value = e ? e.start : "";
   f.End.value = e ? e.end : "";
   f.Location.value = e ? e.location : "";
+  f.Url.value = e ? e.url : "";
   f.Ref.value = e ? e.ref : "";
+  f.Cost.value = e && e.cost !== null ? String(e.cost) : "";
+  f.Currency.value = e && e.currency ? e.currency : (store("trip-currency") || "ARS");
   f.Notes.value = e ? e.notes : "";
+  document.getElementById("extraFields").hidden = !extras;
+  f.Delete.hidden = !editingId;
   showErr("");
   syncTimes();
   if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
@@ -542,16 +910,27 @@ function submit(){
   if(endDate && endDate < date){showErr(t("err.endBefore")); f.EndDate.focus(); return;}
   if(endDate && endDate > LAST){showErr(t("err.endRange")); f.EndDate.focus(); return;}
   if(endDate === date) endDate = "";
+  var url = f.Url.value.trim();
+  if(url && !/^[a-z][a-z0-9+.-]*:/i.test(url)) url = "https://" + url;
+  if(url && !URL_RE.test(url)){showErr(t("err.url")); f.Url.focus(); return;}
+  var costText = f.Cost.value.trim().replace(/\s/g, "");
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(costText)) costText = costText.replace(/\./g, "").replace(",", ".");   /* 45.000,50 */
+  else costText = costText.replace(",", ".");
+  var cost = costText === "" ? null : Number(costText);
+  if(cost !== null && !(isFinite(cost) && cost >= 0)){showErr(t("err.cost")); f.Cost.focus(); return;}
   var allDay = f.AllDay.checked;
   var data = {
-    title:title, type:f.Type.value, date:date, endDate:endDate, allDay:allDay,
+    title:title, type:getType() || "other", date:date, endDate:endDate, allDay:allDay,
     start:allDay ? "" : f.Start.value, end:allDay ? "" : f.End.value,
-    location:f.Location.value.trim(), ref:f.Ref.value.trim(), notes:f.Notes.value.trim()
+    location:f.Location.value.trim(), url:url, ref:f.Ref.value.trim(),
+    cost:cost, currency:cost !== null ? f.Currency.value : "", notes:f.Notes.value.trim()
   };
+  if(cost !== null) store("trip-currency", f.Currency.value);
   saving = true; f.Save.disabled = true; f.Save.textContent = t("f.saving");
   saveEvent(editingId, data).then(function(){
     dlg.close();
     goTo(date);
+    scrollToPanel(false);
   }).catch(function(err){
     showErr(t(writeErrorKey(err, "save")));
   }).then(function(){
@@ -571,31 +950,72 @@ var gateMsg = document.getElementById("gateMsg"), loginForm = document.getElemen
 var lErr = document.getElementById("lErr"), lBtn = document.getElementById("lBtn");
 
 function toRow(d){
-  return {title:d.title || t("ev.untitled"), type:d.type, date:d.date, end_date:d.endDate || null, all_day:!!d.allDay,
+  var row = {title:d.title || t("ev.untitled"), type:d.type, date:d.date, end_date:d.endDate || null, all_day:!!d.allDay,
     start_time:d.start || null, end_time:d.end || null, location:d.location || null,
     ref:d.ref || null, notes:d.notes || null, updated_at:new Date().toISOString()};
+  if(extras){
+    row.url = d.url || null;
+    row.cost = d.cost == null ? null : d.cost;
+    row.currency = d.cost == null ? null : (d.currency || "ARS");
+  }
+  return row;
 }
 function fromRow(r){
   return normalize(String(r.id), {title:r.title, type:r.type, date:r.date, endDate:r.end_date || "", allDay:r.all_day,
     start:(r.start_time || "").slice(0,5), end:(r.end_time || "").slice(0,5),
-    location:r.location || "", ref:r.ref || "", notes:r.notes || ""});
+    location:r.location || "", url:r.url || "", ref:r.ref || "", cost:r.cost, currency:r.currency || "", notes:r.notes || ""});
+}
+
+/* A copy of the events stays on this device so the trip can be read
+   without a connection. Signing out removes it. */
+function readCache(){
+  try{
+    var c = JSON.parse(store("trip-cache") || "null");
+    if(c && Array.isArray(c.events)) return c;
+  }catch(e){}
+  return null;
+}
+function writeCache(){
+  cacheAt = Date.now();
+  store("trip-cache", JSON.stringify({at:cacheAt, events:events}));
+}
+function cacheLabel(){
+  var d = new Date(cacheAt);
+  return shortDate(iso(d.getFullYear(), d.getMonth(), d.getDate())) + ", " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function showOffline(){
+  if(cacheAt) setStatus("status.offline", {d:cacheLabel()}); else setStatus("status.loadFail");
+}
+
+/* Finds out once whether the database has the link and cost columns. */
+function probeExtras(){
+  return sb.from("events").select("url,cost,currency").limit(1).then(function(res){
+    if(!res.error) extras = true;
+    else if(res.error.code === "42703" || res.error.code === "PGRST204") extras = false;
+    store("trip-extras", extras ? "1" : "0");
+  }, function(){});
 }
 /* Resolves to true when the events were loaded. Leaves the status line alone
-   on success unless asked, so callers can say what just happened. */
+   on success when asked, so callers can say what just happened. */
 function loadEvents(quiet){
   if(!session) return Promise.resolve(false);
   return sb.from("events").select("*").then(function(res){
-    loaded = true;
     if(res.error){
-      setStatus("status.loadFail");
+      loaded = loaded || !!cacheAt;
+      showOffline();
       render();
       return false;
     }
+    loaded = true;
     events = res.data.map(fromRow).filter(Boolean);
+    writeCache();
     if(!quiet) setStatus("status.sync");
-    if(pendingDelete && !events.some(function(e){return e.id === pendingDelete;})) pendingDelete = null;
     render();
     return true;
+  }, function(){
+    showOffline();
+    render();
+    return false;
   });
 }
 function saveEvent(id, data){
@@ -607,46 +1027,70 @@ function saveEvent(id, data){
     return loadEvents();
   });
 }
-function removeEvent(id){
-  pendingDelete = null;
-  sb.from("events").delete().eq("id", id).select().then(function(res){
+function removeEvent(e){
+  sb.from("events").delete().eq("id", e.id).select().then(function(res){
     if(res.error){setStatus(writeErrorKey(res.error, "delete")); render(); return;}
     var removed = !!(res.data && res.data.length);
     return loadEvents(!removed).then(function(ok){
-      if(removed || !ok) return;
+      if(removed){
+        toast(t("toast.deleted", {d:titleOf(e)}), t("toast.undo"), function(){
+          sb.from("events").insert(toRow(e)).select().then(function(back){
+            if(back.error){setStatus(writeErrorKey(back.error, "save")); return;}
+            return loadEvents(true).then(function(){setStatus("status.restored");});
+          }, function(){setStatus("err.net.save");});
+        });
+        return;
+      }
+      if(!ok) return;
       /* Nothing was deleted. If the event is still there, the database
          refused; if it is gone, the other device deleted it first. */
-      if(events.some(function(e){return e.id === id;})) setStatus("err.denied.delete");
+      if(events.some(function(x){return x.id === e.id;})) setStatus("err.denied.delete");
       else setStatus("status.sync");
     });
   }, function(){setStatus("err.net.delete"); render();});
 }
 
 function showGate(key, withForm){
+  visible = false;
   gate.hidden = false; appEl.hidden = true;
   gateNow = [key, withForm];
   gateMsg.textContent = t(key);
   loginForm.hidden = !withForm;
-  document.getElementById("addTop").hidden = true;
+  render();
+}
+function showApp(){
+  visible = true;
+  gate.hidden = true; appEl.hidden = false;
 }
 function applySession(){
-  if(!session){
-    events = []; loaded = false;
-    if(channel){sb.removeChannel(channel); channel = null;}
-    main.textContent = "";
-    showGate("gate.signIn", true);
-    return;
-  }
-  gate.hidden = true; appEl.hidden = false;
+  showApp();
   document.getElementById("who").textContent = session.user.email || "";
-  setStatus("status.loading");
+  document.getElementById("account").hidden = false;
+  if(!loaded) setStatus("status.loading");
   render();
-  loadEvents();
+  probeExtras().then(function(){return loadEvents();});
   if(!channel){
     channel = sb.channel("events-changes")
       .on("postgres_changes", {event:"*", schema:"public", table:"events"}, function(){loadEvents();})
       .subscribe();
   }
+}
+function dropSession(signedOut){
+  if(channel){sb.removeChannel(channel); channel = null;}
+  document.getElementById("account").hidden = true;
+  if(signedOut){
+    store("trip-cache", null);
+    cacheAt = 0; events = []; loaded = false;
+  }
+  /* No connection and a saved copy: keep showing it, read-only. */
+  if(!signedOut && cacheAt && navigator.onLine === false){
+    showApp();
+    showOffline();
+    render();
+    return;
+  }
+  hideToast();
+  showGate("gate.signIn", true);
 }
 
 loginForm.addEventListener("submit", function(ev){
@@ -671,27 +1115,32 @@ document.addEventListener("visibilitychange", function(){
   refreshToday();
   if(session) loadEvents();
 });
+window.addEventListener("online", function(){
+  if(!sb) return;
+  if(session) loadEvents(); else sb.auth.refreshSession().catch(function(){});
+});
+window.addEventListener("offline", function(){if(visible) showOffline();});
 
 document.querySelectorAll(".tabs button").forEach(function(b){
-  b.addEventListener("click", function(){view = b.dataset.view; pendingDelete = null; render();});
+  b.addEventListener("click", function(){view = b.dataset.view; render();});
 });
+document.getElementById("todayBtn").addEventListener("click", function(){goTo(todayIso); focusCell(todayIso); scrollToPanel(false);});
 document.getElementById("addTop").addEventListener("click", function(){openEditor(null, selected);});
+document.getElementById("addFab").addEventListener("click", function(){openEditor(null, selected);});
 document.getElementById("langBtn").addEventListener("click", function(){
   lang = lang === "es" ? "en" : "es";
-  try{localStorage.setItem("trip-lang", lang);}catch(e){}
+  store("trip-lang", lang);
   applyLang();
 });
 
 document.getElementById("exportBtn").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({app:"argentina-trip-calendar", exportedAt:new Date().toISOString(), events:events}, null, 2)], {type:"application/json"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "argentina-trip-events.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);}, 1000);
+  download("argentina-trip-events.json",
+    JSON.stringify({app:"argentina-trip-calendar", exportedAt:new Date().toISOString(), events:events}, null, 2), "application/json");
   if(events.length === 1) setStatus("status.exported1"); else setStatus("status.exportedN", {n:events.length});
+});
+document.getElementById("icsBtn").addEventListener("click", function(){
+  download("argentina-trip.ics", icsFile(events), "text/calendar");
+  setStatus("status.ics");
 });
 var importFile = document.getElementById("importFile");
 document.getElementById("importBtn").addEventListener("click", function(){importFile.click();});
@@ -734,12 +1183,25 @@ if(!window.supabase || !window.supabase.createClient){
   showGate("gate.noConfig", false);
 } else {
   sb = window.supabase.createClient(cfg.url, cfg.key);
+  var cached = readCache();
+  if(cached){
+    /* Show the saved copy straight away; the live data replaces it once signed in. */
+    events = cached.events.map(function(d){return normalize(String(d && d.id), d);}).filter(Boolean);
+    cacheAt = +cached.at || 0;
+    loaded = true;
+    showApp();
+    setStatus("status.connecting");
+    render();
+  }
   sb.auth.onAuthStateChange(function(evt, s){
     setTimeout(function(){
       var same = !!(session && s && session.user.id === s.user.id);
       session = s || null;
-      if(!same) applySession();
+      if(session){if(!same) applySession();}
+      else dropSession(evt === "SIGNED_OUT");
     }, 0);
   });
+  /* Keeps the page itself available without a connection. */
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 }
 })();

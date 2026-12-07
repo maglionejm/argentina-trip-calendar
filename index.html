@@ -6,7 +6,15 @@
 <title>Argentina trip calendar</title>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#EEF5FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1722" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Argentina">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,7 +36,7 @@
     <form id="loginForm" method="post" hidden>
       <div class="field">
         <label for="lEmail" data-i18n="login.email">Email</label>
-        <input id="lEmail" type="email" autocomplete="username" required>
+        <input id="lEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
       </div>
       <div class="field">
         <label for="lPass" data-i18n="login.password">Password</label>
@@ -40,11 +48,16 @@
   </section>
 
   <div id="app" hidden>
+  <button type="button" class="next" id="nextUp" hidden></button>
+
   <div class="bar">
-    <div class="tabs" role="group" aria-label="Choose a view" data-i18n-aria="tabs.aria">
-      <button type="button" data-view="dec" data-i18n="tab.dec">December</button>
-      <button type="button" data-view="jan" data-i18n="tab.jan">January</button>
-      <button type="button" data-view="all" data-i18n="tab.all">All events</button>
+    <div class="bar-left">
+      <div class="tabs" role="group" aria-label="Choose a view" data-i18n-aria="tabs.aria">
+        <button type="button" data-view="dec"><span data-i18n="tab.dec">December</span></button>
+        <button type="button" data-view="jan"><span data-i18n="tab.jan">January</span></button>
+        <button type="button" data-view="all"><span data-i18n="tab.all">All events</span> <span class="count" id="allCount"></span></button>
+      </div>
+      <button class="btn small" id="todayBtn" type="button" data-i18n="today" hidden>Today</button>
     </div>
     <p class="status" id="status" aria-live="polite">Loading events…</p>
   </div>
@@ -52,8 +65,9 @@
   <main id="main"></main>
 
   <footer class="share">
-    <p><span data-i18n="foot.signedIn">Signed in as</span> <span id="who"></span>. <span data-i18n="foot.help">Export saves a backup file. Import adds the events from a backup file.</span></p>
+    <p><span id="account" hidden><span data-i18n="foot.signedIn">Signed in as</span> <span id="who"></span>. </span><span data-i18n="foot.help">Export saves a backup file. Import adds the events from a backup file.</span></p>
     <div class="share-actions">
+      <button class="btn small" id="icsBtn" type="button" data-i18n="foot.ics">Calendar file</button>
       <button class="btn small" id="exportBtn" type="button" data-i18n="foot.export">Export events</button>
       <button class="btn small" id="importBtn" type="button" data-i18n="foot.import">Import events</button>
       <input id="importFile" type="file" accept="application/json,.json" hidden>
@@ -63,26 +77,35 @@
   </div>
 </div>
 
+<div class="fab" id="fab" hidden>
+  <button class="btn primary" id="addFab" type="button" data-i18n="add">Add event</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button class="btn small" id="toastAct" type="button" hidden></button>
+</div>
+
 <dialog id="editor" aria-labelledby="dlgTitle">
-  <div class="dlg">
+  <form class="dlg" id="editorForm" method="post" novalidate>
     <h2 id="dlgTitle">Add event</h2>
     <div class="field">
       <label for="fTitle" data-i18n="f.title">Title</label>
-      <input id="fTitle" type="text" maxlength="120" autocomplete="off" placeholder="Flight to Bariloche" data-i18n-ph="f.titlePh">
+      <input id="fTitle" type="text" maxlength="120" autocomplete="off" placeholder="Flight to Bariloche" data-i18n-ph="f.titlePh" enterkeyhint="done">
+    </div>
+    <div class="field">
+      <span class="lab" id="fTypeLab" data-i18n="f.type">Type</span>
+      <div class="types" id="fTypes" role="radiogroup" aria-labelledby="fTypeLab"></div>
     </div>
     <div class="two">
-      <div class="field">
-        <label for="fType" data-i18n="f.type">Type</label>
-        <select id="fType"></select>
-      </div>
       <div class="field">
         <label for="fDate" data-i18n="f.date">Date</label>
         <input id="fDate" type="date" min="2026-12-01" max="2027-01-31">
       </div>
-    </div>
-    <div class="field">
-      <label for="fEndDate"><span data-i18n="f.lastDay">Last day</span> <small data-i18n="f.lastDayHint">(optional, for stays and multi-day events)</small></label>
-      <input id="fEndDate" type="date" min="2026-12-01" max="2027-01-31">
+      <div class="field">
+        <label for="fEndDate"><span data-i18n="f.lastDay">Last day</span> <small data-i18n="f.optional">(optional)</small></label>
+        <input id="fEndDate" type="date" min="2026-12-01" max="2027-01-31">
+      </div>
     </div>
     <label class="check"><input id="fAllDay" type="checkbox"> <span data-i18n="f.allDay">All day</span></label>
     <div class="two" id="timeRow">
@@ -96,23 +119,41 @@
       </div>
     </div>
     <div class="field">
-      <label for="fLocation" data-i18n="f.location">Location</label>
+      <label for="fLocation"><span data-i18n="f.location">Address or place</span> <small data-i18n="f.locationHint">(opens in Google Maps)</small></label>
       <input id="fLocation" type="text" maxlength="200" autocomplete="off" placeholder="Aeroparque Jorge Newbery, Buenos Aires" data-i18n-ph="f.locationPh">
     </div>
     <div class="field">
       <label for="fRef"><span data-i18n="f.ref">Booking reference</span> <small data-i18n="f.optional">(optional)</small></label>
-      <input id="fRef" type="text" maxlength="80" autocomplete="off">
+      <input id="fRef" type="text" maxlength="80" autocomplete="off" autocapitalize="characters">
+    </div>
+    <div id="extraFields" class="extra" hidden>
+      <div class="field">
+        <label for="fUrl"><span data-i18n="f.url">Link</span> <small data-i18n="f.urlHint">(booking page, tickets, menu)</small></label>
+        <input id="fUrl" type="url" maxlength="500" autocomplete="off" inputmode="url" autocapitalize="none" placeholder="https://">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="fCost"><span data-i18n="f.cost">Cost</span> <small data-i18n="f.optional">(optional)</small></label>
+          <input id="fCost" type="text" inputmode="decimal" maxlength="16" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fCurrency" data-i18n="f.currency">Currency</label>
+          <select id="fCurrency"></select>
+        </div>
+      </div>
     </div>
     <div class="field">
       <label for="fNotes" data-i18n="f.notes">Details</label>
-      <textarea id="fNotes" maxlength="2000" placeholder="Terminal, what to bring, who to meet…" data-i18n-ph="f.notesPh"></textarea>
+      <textarea id="fNotes" maxlength="2000" placeholder="Terminal, what to bring, phone numbers…" data-i18n-ph="f.notesPh"></textarea>
     </div>
     <p class="err" id="fErr" role="alert" hidden></p>
     <div class="dlg-actions">
+      <button class="btn danger" id="fDelete" type="button" data-i18n="f.delete" hidden>Delete</button>
+      <span class="grow"></span>
       <button class="btn" id="fCancel" type="button" data-i18n="f.cancel">Cancel</button>
-      <button class="btn primary" id="fSave" type="button" data-i18n="f.save">Save event</button>
+      <button class="btn primary" id="fSave" type="submit" data-i18n="f.save">Save event</button>
     </div>
-  </div>
+  </form>
 </dialog>
 
 <script src="vendor/supabase.js"></script>

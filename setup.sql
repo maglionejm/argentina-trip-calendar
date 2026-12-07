@@ -14,6 +14,9 @@ create table public.events (
   end_time    text check (end_time ~ '^[0-2][0-9]:[0-5][0-9]$'),
   location    text check (char_length(location) <= 200),
   ref         text check (char_length(ref) <= 80),
+  url         text check (char_length(url) <= 500 and url ~* '^https?://'),
+  cost        numeric(14,2) check (cost >= 0),
+  currency    text check (currency in ('ARS', 'USD', 'EUR')),
   notes       text check (char_length(notes) <= 2000),
   updated_at  timestamptz not null default now()
 );
