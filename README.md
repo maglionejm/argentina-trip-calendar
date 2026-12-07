@@ -18,7 +18,7 @@ location, booking reference and notes.
   phone number can be called with one tap.
 - **Flights.** A title with a flight number, such as `AR 1672 to Bariloche`,
   gets a **Flight status** link.
-- **Add to calendar** saves the event as a file for the phone's own calendar
+- **Calendar** saves the event as a file for the phone's own calendar
   (times are Argentina time). **Calendar file** at the bottom does the same
   for every event at once.
 - **Share** sends the event's details through WhatsApp, mail or any other app

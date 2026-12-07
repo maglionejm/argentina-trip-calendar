@@ -19,17 +19,23 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div>
+  <header class="hero">
+    <svg class="hero-art" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <circle class="rays" cx="1075" cy="168" r="62"/>
+      <circle class="sun" cx="1075" cy="168" r="36"/>
+      <path class="ridge far" d="M0 196 90 168 170 188 290 122 372 170 470 132 560 184 690 108 770 158 860 128 960 178 1060 138 1140 172 1200 150V260H0Z"/>
+      <path class="ridge near" d="M0 236 130 198 250 228 390 178 510 222 660 186 790 232 930 192 1050 230 1200 200V260H0Z"/>
+    </svg>
+    <div class="hero-text">
       <h1>Argentina</h1>
-      <p data-i18n="sub">Trip calendar, December 2026 to January 2027</p>
+      <p class="hero-sub" data-i18n="sub">Trip calendar, December 2026 to January 2027</p>
+      <p class="facts" id="tripLine" hidden></p>
     </div>
     <div class="top-actions">
       <button class="btn small" id="langBtn" type="button">Español</button>
       <button class="btn primary" id="addTop" type="button" data-i18n="add" hidden>Add event</button>
     </div>
   </header>
-  <div class="stripes" aria-hidden="true"></div>
 
   <section id="gate" class="gate" aria-label="Sign in" data-i18n-aria="gate.aria">
     <p id="gateMsg">Connecting…</p>

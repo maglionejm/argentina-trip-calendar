@@ -24,6 +24,20 @@ var I18N = {
     "tab.jan":"January",
     "tab.all":"All events",
     "today":"Today",
+    "trip.starts":"Starts in {n} days",
+    "trip.tomorrow":"Starts tomorrow",
+    "trip.day":"Day {n} of {m}",
+    "trip.over":"Trip finished",
+    "trip.flight1":"1 flight",
+    "trip.flights":"{n} flights",
+    "trip.night1":"1 night booked",
+    "trip.nights":"{n} nights booked",
+    "fact.night1":"1 night",
+    "fact.nights":"{n} nights",
+    "fact.days":"{n} days",
+    "fact.nightOf":"Night {a} of {b}",
+    "fact.dayOf":"Day {a} of {b}",
+    "next.in":"in {d}",
     "next.label":"Next up",
     "next.today":"Today",
     "next.tomorrow":"Tomorrow",
@@ -101,6 +115,7 @@ var I18N = {
     "ev.maps":"Open {d} in Google Maps",
     "ev.directions":"Directions",
     "ev.ref":"Booking reference",
+    "ev.refShort":"Booking ref",
     "ev.copy":"Copy",
     "ev.copied":"Copied {d}.",
     "ev.link":"Link",
@@ -108,7 +123,8 @@ var I18N = {
     "ev.flight":"Flight status {d}",
     "ev.edit":"Edit",
     "ev.dup":"Duplicate",
-    "ev.cal":"Add to calendar",
+    "ev.cal":"Calendar",
+    "ev.calAria":"Add {d} to the phone’s calendar",
     "ev.share":"Share",
     "ev.del":"Delete",
     "ev.editAria":"Edit {d}",
@@ -155,8 +171,22 @@ var I18N = {
     "tabs.aria":"Elegir una vista",
     "tab.dec":"Diciembre",
     "tab.jan":"Enero",
-    "tab.all":"Todos los eventos",
+    "tab.all":"Todos",
     "today":"Hoy",
+    "trip.starts":"Empieza en {n} días",
+    "trip.tomorrow":"Empieza mañana",
+    "trip.day":"Día {n} de {m}",
+    "trip.over":"Viaje terminado",
+    "trip.flight1":"1 vuelo",
+    "trip.flights":"{n} vuelos",
+    "trip.night1":"1 noche reservada",
+    "trip.nights":"{n} noches reservadas",
+    "fact.night1":"1 noche",
+    "fact.nights":"{n} noches",
+    "fact.days":"{n} días",
+    "fact.nightOf":"Noche {a} de {b}",
+    "fact.dayOf":"Día {a} de {b}",
+    "next.in":"en {d}",
     "next.label":"Lo próximo",
     "next.today":"Hoy",
     "next.tomorrow":"Mañana",
@@ -234,6 +264,7 @@ var I18N = {
     "ev.maps":"Abrir {d} en Google Maps",
     "ev.directions":"Cómo llegar",
     "ev.ref":"Código de reserva",
+    "ev.refShort":"Reserva",
     "ev.copy":"Copiar",
     "ev.copied":"Se copió {d}.",
     "ev.link":"Enlace",
@@ -241,7 +272,8 @@ var I18N = {
     "ev.flight":"Estado del vuelo {d}",
     "ev.edit":"Editar",
     "ev.dup":"Duplicar",
-    "ev.cal":"Agregar al calendario",
+    "ev.cal":"Calendario",
+    "ev.calAria":"Agregar {d} al calendario del teléfono",
     "ev.share":"Compartir",
     "ev.del":"Borrar",
     "ev.editAria":"Editar {d}",
@@ -368,8 +400,8 @@ var selected = (todayIso >= FIRST && todayIso <= LAST) ? todayIso : FIRST;
 var view = selected.slice(0,7) === "2027-01" ? "jan" : "dec";
 function refreshToday(){
   var d = argentinaNow().date;
-  if(d !== todayIso) todayIso = d;
-  if(visible) render();
+  if(d !== todayIso){todayIso = d; if(visible) render();}
+  else if(visible){renderNext(); renderTrip();}
 }
 setInterval(refreshToday, 60000);
 
@@ -562,6 +594,55 @@ function shareText(e){
   return lines.join("\n");
 }
 
+/* ---------- icons and at-a-glance facts ---------- */
+var SVG_NS = "http://www.w3.org/2000/svg";
+var ICONS = {
+  flight:[["path",{d:"M22 2 11 13"}],["path",{d:"M22 2l-7 20-4-9-9-4 20-7z"}]],
+  stay:[["path",{d:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"}],["path",{d:"M9.5 21v-7h5v7"}]],
+  food:[["path",{d:"M7 2v7a2 2 0 0 0 4 0V2"}],["path",{d:"M9 11v11"}],["path",{d:"M17 2c-2 2-3 5-3 9h3v11"}]],
+  activity:[["circle",{cx:12,cy:12,r:10}],["path",{d:"m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"}]],
+  transport:[["rect",{x:4,y:3,width:16,height:14,rx:2}],["path",{d:"M4 11h16"}],["path",{d:"M7 17v3M17 17v3"}],["path",{d:"M8 14h.01M16 14h.01"}]],
+  other:[["path",{d:"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"}],["circle",{cx:12,cy:10,r:3}]]
+};
+function icon(type){
+  var svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "ico");
+  svg.setAttribute("aria-hidden", "true");
+  (ICONS[type] || ICONS.other).forEach(function(part){
+    var el = document.createElementNS(SVG_NS, part[0]);
+    for(var k in part[1]) el.setAttribute(k, part[1][k]);
+    svg.appendChild(el);
+  });
+  return svg;
+}
+function minutesText(m){
+  var hh = Math.floor(m / 60), mm = m % 60;
+  return (hh ? hh + " h" : "") + (hh && mm ? " " : "") + (mm || !hh ? mm + " min" : "");
+}
+function minutesOf(time){return +time.slice(0,2) * 60 + +time.slice(3);}
+/* Short facts worked out from what is already saved: how long, how many nights, which day of a stay. */
+function facts(e, forDate){
+  var out = [];
+  if(!e.allDay && e.start && e.end && !e.endDate){
+    var m = minutesOf(e.end) - minutesOf(e.start);
+    if(m <= 0) m += 1440;
+    out.push(minutesText(m));
+  }
+  if(e.endDate){
+    var n = daysBetween(e.date, e.endDate);
+    if(e.type === "stay"){
+      out.push(n === 1 ? t("fact.night1") : t("fact.nights", {n:n}));
+      if(forDate) out.push(forDate === e.date ? "Check-in" : forDate === e.endDate ? "Check-out" : t("fact.nightOf", {a:daysBetween(e.date, forDate) + 1, b:n}));
+    } else {
+      out.push(t("fact.days", {n:n + 1}));
+      if(forDate) out.push(t("fact.dayOf", {a:daysBetween(e.date, forDate) + 1, b:n + 1}));
+    }
+  }
+  if(e.cost !== null) out.push(money(e.cost, e.currency));
+  return out;
+}
+
 /* ---------- rendering ---------- */
 var gateNow = ["gate.connecting", false];
 
@@ -595,13 +676,41 @@ function render(){
   document.getElementById("allCount").textContent = events.length ? String(events.length) : "";
   document.getElementById("todayBtn").hidden = !(todayIso >= FIRST && todayIso <= LAST) || (view !== "all" && selected === todayIso);
   renderNext();
+  renderTrip();
   main.textContent = "";
   if(!visible) return;
   if(view === "all") main.appendChild(renderAll());
   else main.appendChild(h("div",{class:"cols"}, renderMonth(MONTHS[view]), renderDay()));
 }
 
-/* The strip under the header: the next thing happening. */
+/* The line in the header: where the trip stands and what it holds. */
+function renderTrip(){
+  var el = document.getElementById("tripLine");
+  el.textContent = "";
+  if(!visible || !events.length){el.hidden = true; return;}
+  var first = events[0].date, last = events[0].endDate || events[0].date, flights = 0, nights = 0;
+  events.forEach(function(e){
+    var end = e.endDate || e.date;
+    if(e.date < first) first = e.date;
+    if(end > last) last = end;
+    if(e.type === "flight") flights++;
+    if(e.type === "stay" && e.endDate) nights += daysBetween(e.date, e.endDate);
+  });
+  var lead;
+  if(todayIso < first){
+    var gap = daysBetween(todayIso, first);
+    lead = gap === 1 ? t("trip.tomorrow") : t("trip.starts", {n:gap});
+  } else if(todayIso > last) lead = t("trip.over");
+  else lead = t("trip.day", {n:daysBetween(first, todayIso) + 1, m:daysBetween(first, last) + 1});
+  var items = [events.length === 1 ? t("cell.n1") : t("cell.nN", {n:events.length})];
+  if(flights) items.push(flights === 1 ? t("trip.flight1") : t("trip.flights", {n:flights}));
+  if(nights) items.push(nights === 1 ? t("trip.night1") : t("trip.nights", {n:nights}));
+  el.appendChild(h("span",{class:"fact lead"},lead));
+  items.forEach(function(x){el.appendChild(h("span",{class:"fact"},x));});
+  el.hidden = false;
+}
+
+/* The card under the header: the next thing happening. */
 function renderNext(){
   var box = document.getElementById("nextUp");
   var now = argentinaNow();
@@ -612,13 +721,20 @@ function renderNext(){
   }).sort(function(a,b){return (a.date + sortKey(a)) < (b.date + sortKey(b)) ? -1 : 1;})[0];
   if(!visible || !next){box.hidden = true; return;}
   var gap = daysBetween(now.date, next.date);
+  var timed = !next.allDay && next.start;
   var rel = gap === 0 ? t("next.today") : gap === 1 ? t("next.tomorrow") : t("next.inDays", {n:gap});
-  var detail = (gap > 1 ? shortDate(next.date) : "") + (!next.allDay && next.start ? (gap > 1 ? ", " : "") + next.start : "");
+  if(gap === 0 && timed && next.start > now.time) rel += ", " + t("next.in", {d:minutesText(minutesOf(next.start) - minutesOf(now.time))});
+  var detail = [longDate(next.date)];
+  if(timed) detail.push(next.end ? t("when.times", {a:next.start, b:next.end}) : next.start);
+  var extra = facts(next, null).slice(0, 2);
   box.textContent = "";
   box.className = "next t-" + next.type;
-  box.appendChild(h("span",{class:"micro"},t("next.label")));
-  box.appendChild(h("span",{class:"next-title"},titleOf(next)));
-  box.appendChild(h("span",{class:"next-when"},rel + (detail ? " · " + detail : "")));
+  box.appendChild(h("span",{class:"tile"},icon(next.type)));
+  box.appendChild(h("span",{class:"next-main"},
+    h("span",{class:"micro"},t("next.label") + " · " + t("type." + next.type)),
+    h("span",{class:"next-title"},titleOf(next)),
+    h("span",{class:"next-meta"},detail.concat(next.location ? [next.location] : []).concat(extra).join(" · "))));
+  box.appendChild(h("span",{class:"next-when"},rel));
   box.hidden = false;
   box.onclick = function(){goTo(next.date); scrollToPanel(true);};
 }
@@ -654,13 +770,24 @@ function renderCell(date, n){
     onclick:function(){selectDay(date, true); scrollToPanel(false);}});
   cell.dataset.date = date;
   cell.appendChild(h("span",{class:"cell-head"}, h("span",{class:"num"},String(n))));
-  evs.slice(0,2).forEach(function(e){
-    cell.appendChild(h("span",{class:"chip t-" + e.type}, (!e.allDay && e.start && e.date === date ? e.start + " " : "") + titleOf(e)));
+  /* Stays and other multi-day events go first and are drawn as one bar running across the days. */
+  var spans = evs.filter(function(e){return e.endDate;}).sort(function(a,b){return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;});
+  var ordered = spans.concat(evs.filter(function(e){return !e.endDate;}));
+  ordered.slice(0,3).forEach(function(e){
+    if(e.endDate){
+      var first = e.date === date, last = e.endDate === date;
+      var named = first || dow === 1 || n === 1;
+      cell.appendChild(h("span",{class:"chip bar t-" + e.type + (first || dow === 1 ? " bar-start" : "") + (last || dow === 0 ? " bar-end" : "") + (first ? " bar-first" : "")},
+        named ? titleOf(e) : " "));
+    } else {
+      cell.appendChild(h("span",{class:"chip t-" + e.type},
+        !e.allDay && e.start ? h("span",{class:"ct"},e.start) : null, titleOf(e)));
+    }
   });
-  if(evs.length > 2) cell.appendChild(h("span",{class:"more"}, t("cell.more", {n:evs.length - 2})));
+  if(evs.length > 3) cell.appendChild(h("span",{class:"more"}, t("cell.more", {n:evs.length - 3})));
   if(evs.length){
     var ticks = h("span",{class:"ticks"});
-    evs.slice(0,3).forEach(function(e){ticks.appendChild(h("span",{class:"tick t-" + e.type}));});
+    ordered.slice(0,3).forEach(function(e){ticks.appendChild(h("span",{class:"tick t-" + e.type}));});
     cell.appendChild(ticks);
   }
   return cell;
@@ -715,38 +842,60 @@ function renderDay(){
 
 function renderEvent(e, forDate){
   var li = h("li",{class:"ev t-" + e.type});
-  var when = whenText(e, forDate);
   var name = titleOf(e);
-  li.appendChild(h("div",{class:"ev-when"}, h("span",{class:"micro ev-type"},t("type." + e.type)), when ? h("span",null,when) : null));
-  li.appendChild(h("p",{class:"ev-title"},name));
+  var laterDay = !!(e.endDate && forDate && forDate !== e.date);
+  var timed = !e.allDay && e.start && !laterDay;
+
+  /* Left: the time, or the type's icon when there is no time to show. */
+  var side = h("div",{class:"ev-side"});
+  if(timed){
+    side.appendChild(h("span",{class:"ev-start"},e.start));
+    if(e.end) side.appendChild(h("span",{class:"ev-end"},e.end));
+  } else side.appendChild(h("span",{class:"tile"},icon(e.type)));
+  li.appendChild(side);
+
+  var body = h("div",{class:"ev-body"});
+  var when = [];
+  if(e.endDate) when.push(t("when.dates", {a:shortDate(e.date), b:shortDate(e.endDate)}));
+  if(e.allDay) when.push(t("when.allDay"));
+  else if(e.start && laterDay) when.push(t("when.fromFirst", {d:e.start}));
+  body.appendChild(h("div",{class:"ev-when"},
+    h("span",{class:"micro ev-type"}, timed ? icon(e.type) : null, t("type." + e.type)),
+    when.length ? h("span",null,when.join(", ")) : null));
+  body.appendChild(h("p",{class:"ev-title"},name));
+  var fl = facts(e, forDate);
+  if(fl.length){
+    var row = h("p",{class:"facts"});
+    fl.forEach(function(x){row.appendChild(h("span",{class:"fact"},x));});
+    body.appendChild(row);
+  }
   if(e.location){
-    li.appendChild(h("p",{class:"ev-line ev-place"},
+    body.appendChild(h("p",{class:"ev-line ev-place"},
       h("a",{href:mapsUrl(e.location),target:"_blank",rel:"noopener noreferrer","aria-label":t("ev.maps", {d:e.location})},e.location),
       h("a",{class:"pill",href:directionsUrl(e.location),target:"_blank",rel:"noopener noreferrer"},t("ev.directions"))));
   }
   var flight = flightNumber(e);
   if(flight){
-    li.appendChild(h("p",{class:"ev-line"},
+    body.appendChild(h("p",{class:"ev-line"},
       h("a",{href:"https://www.google.com/search?q=" + encodeURIComponent(flight + " flight status"),target:"_blank",rel:"noopener noreferrer"},t("ev.flight", {d:flight}))));
   }
   if(e.ref){
-    li.appendChild(h("p",{class:"ev-line ev-ref"},
-      h("span",{class:"micro"},t("ev.ref")), h("span",{class:"code"},e.ref),
+    body.appendChild(h("p",{class:"ev-line ev-ref"},
+      h("span",{class:"micro"},t("ev.refShort")), h("span",{class:"code"},e.ref),
       h("button",{type:"button",class:"pill",onclick:function(){copyText(e.ref);}},t("ev.copy"))));
   }
   if(e.url){
-    li.appendChild(h("p",{class:"ev-line"}, h("span",{class:"micro"},t("ev.link")), " ",
+    body.appendChild(h("p",{class:"ev-line"}, h("span",{class:"micro"},t("ev.link")), " ",
       h("a",{href:e.url,target:"_blank",rel:"noopener noreferrer"},hostOf(e.url))));
   }
-  if(e.cost !== null) li.appendChild(h("p",{class:"ev-line"}, h("span",{class:"micro"},t("ev.cost")), " ", money(e.cost, e.currency)));
-  if(e.notes) li.appendChild(h("p",{class:"ev-line notes"},linkify(e.notes)));
+  if(e.notes) body.appendChild(h("p",{class:"ev-line notes"},linkify(e.notes)));
 
   var act = h("div",{class:"ev-actions"});
   if(canEdit()){
     act.appendChild(h("button",{type:"button",class:"act","aria-label":t("ev.editAria", {d:name}),onclick:function(){openEditor(e);}},t("ev.edit")));
     act.appendChild(h("button",{type:"button",class:"act",onclick:function(){openEditor(e, null, true);}},t("ev.dup")));
   }
-  act.appendChild(h("button",{type:"button",class:"act",onclick:function(){
+  act.appendChild(h("button",{type:"button",class:"act","aria-label":t("ev.calAria", {d:name}),title:t("ev.calAria", {d:name}),onclick:function(){
     download("event.ics", icsFile([e]), "text/calendar");
     setStatus("status.ics");
   }},t("ev.cal")));
@@ -755,6 +904,7 @@ function renderEvent(e, forDate){
       navigator.share({title:name, text:shareText(e)}).catch(function(){});
     }},t("ev.share")));
   }
+  li.appendChild(body);
   li.appendChild(act);
   return li;
 }
@@ -791,7 +941,7 @@ function renderAll(){
         chips.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed", "false");});
         this.setAttribute("aria-pressed", "true");
         renderAgenda(list);
-      }},label);
+      }}, type ? icon(type) : null, label);
   }
   chips.appendChild(chip("", t("all.allTypes")));
   TYPES.filter(function(k){return events.some(function(e){return e.type === k;});})
@@ -816,9 +966,12 @@ function renderAgenda(list){
   Object.keys(seen).sort().forEach(function(d){
     var day = h("div",{class:"all-day" + (d < todayIso ? " past" : "")});
     var canShow = d >= FIRST && d <= LAST;
+    var dd = parse(d);
+    var num = h("span",{class:"dnum"},String(dd.getDate()));
+    var sub = h("span",{class:"micro"},NAMES[lang].weekdays[(dd.getDay() + 6) % 7] + " · " + NAMES[lang].short[dd.getMonth()]);
     day.appendChild(h("h3",null, canShow
-      ? h("button",{type:"button",title:t("all.show"),onclick:function(){goTo(d);}},longDate(d))
-      : longDate(d) + " " + d.slice(0,4),
+      ? h("button",{type:"button",title:t("all.show"),"aria-label":longDate(d),onclick:function(){goTo(d);}},num,sub)
+      : h("span",{class:"dstatic","aria-label":longDate(d) + " " + d.slice(0,4)},num,sub),
       d === todayIso ? h("span",{class:"micro badge"},t("today")) : null));
     var ul = h("ul",{class:"ev-list"});
     byDay(shown, d).forEach(function(e){ul.appendChild(renderEvent(e, d));});
@@ -846,7 +999,7 @@ function buildTypeChips(){
   f.Types.textContent = "";
   TYPES.forEach(function(k){
     f.Types.appendChild(h("label",{class:"typechip t-" + k},
-      h("input",{type:"radio",name:"fType",value:k,class:"sr"}), h("span",null,t("type." + k))));
+      h("input",{type:"radio",name:"fType",value:k,class:"sr"}), h("span",null,icon(k),t("type." + k))));
   });
   setType(current || "activity");
 }

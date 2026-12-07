@@ -8,6 +8,13 @@ decoration: celeste, white, and the sun yellow reserved for the primary action
 and for today's selection.
 
 ## Surface
+The header is a sky with an Andes ridge line and a rising sun, drawn in the
+flag's own colours, and it carries the trip's state in one line: how far in,
+how many events, flights and booked nights. Event cards lead with the time,
+or the type's line icon when there is none, and show worked-out facts
+(duration, nights, check-in or check-out day) as small tags. In the month
+grid a stay is one bar running across its days.
+
 One page. A month grid, the selected day beside it (below it on a phone), and
 an agenda of every event. A strip under the header names the next event.
 
