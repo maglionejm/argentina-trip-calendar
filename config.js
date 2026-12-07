@@ -3,6 +3,6 @@
 // What protects your events is the sign-in and the rule in setup.sql.
 // Never put the "service_role" or "secret" key here.
 window.TRIP_CONFIG = {
-  url: "https://YOUR-PROJECT.supabase.co",
-  key: "YOUR-PUBLISHABLE-OR-ANON-KEY"
+  url: "https://xcjnuqxodtlkqgdepivb.supabase.co",
+  key: "sb_publishable_NVhtFph3_QBX5weXf5djiA_Xb1i_Eel"
 };
