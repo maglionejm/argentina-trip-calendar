@@ -18,6 +18,10 @@ grid a stay is one bar running across its days.
 One page. A month grid, the selected day beside it (below it on a phone), and
 an agenda of every event. A strip under the header names the next event.
 
+The month grid is the main thing on the page and gets most of the width. The
+day panel beside it holds small cards (time, title, place, key facts); a card
+opens the full event with its links and actions.
+
 ## Color
 Tinted neutrals on a pale celeste ground; no pure black or grey. Sun yellow
 marks the one primary action per view and the selected day. Each event type

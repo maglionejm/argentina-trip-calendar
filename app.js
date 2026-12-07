@@ -130,6 +130,8 @@ var I18N = {
     "ev.editAria":"Edit {d}",
     "ev.delAria":"Delete {d}",
     "ev.untitled":"Untitled event",
+    "ev.open":"Show the details of {d}",
+    "detail.close":"Close",
     "toast.deleted":"Deleted “{d}”.",
     "toast.undo":"Undo",
     "when.dates":"{a} to {b}",
@@ -279,6 +281,8 @@ var I18N = {
     "ev.editAria":"Editar {d}",
     "ev.delAria":"Borrar {d}",
     "ev.untitled":"Evento sin título",
+    "ev.open":"Ver los detalles de {d}",
+    "detail.close":"Cerrar",
     "toast.deleted":"Se borró «{d}».",
     "toast.undo":"Deshacer",
     "when.dates":"{a} al {b}",
@@ -742,7 +746,7 @@ function renderNext(){
 function renderMonth(mo){
   var name = monthName(mo.m);
   var sec = h("section",{"aria-label":name + " " + mo.y});
-  sec.appendChild(h("h2",{class:"month-title"}, name + " ", h("span",null,String(mo.y))));
+  sec.appendChild(h("h2",{class:"sr"}, name + " " + mo.y));
   var wd = h("div",{class:"weekdays","aria-hidden":"true"});
   NAMES[lang].weekdays.forEach(function(w){wd.appendChild(h("div",null,w));});
   sec.appendChild(wd);
@@ -773,7 +777,7 @@ function renderCell(date, n){
   /* Stays and other multi-day events go first and are drawn as one bar running across the days. */
   var spans = evs.filter(function(e){return e.endDate;}).sort(function(a,b){return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;});
   var ordered = spans.concat(evs.filter(function(e){return !e.endDate;}));
-  ordered.slice(0,3).forEach(function(e){
+  ordered.slice(0,4).forEach(function(e){
     if(e.endDate){
       var first = e.date === date, last = e.endDate === date;
       var named = first || dow === 1 || n === 1;
@@ -784,7 +788,7 @@ function renderCell(date, n){
         !e.allDay && e.start ? h("span",{class:"ct"},e.start) : null, titleOf(e)));
     }
   });
-  if(evs.length > 3) cell.appendChild(h("span",{class:"more"}, t("cell.more", {n:evs.length - 3})));
+  if(evs.length > 4) cell.appendChild(h("span",{class:"more"}, t("cell.more", {n:evs.length - 4})));
   if(evs.length){
     var ticks = h("span",{class:"ticks"});
     ordered.slice(0,3).forEach(function(e){ticks.appendChild(h("span",{class:"tick t-" + e.type}));});
@@ -831,7 +835,7 @@ function renderDay(){
   if(hol) panel.appendChild(h("p",{class:"holiday-note"},hol));
   if(evs.length){
     var ul = h("ul",{class:"ev-list"});
-    evs.forEach(function(e){ul.appendChild(renderEvent(e, selected));});
+    evs.forEach(function(e){ul.appendChild(renderMini(e, selected));});
     panel.appendChild(ul);
   } else {
     panel.appendChild(h("p",{class:"empty"}, !loaded ? t("status.loading") : canEdit() ? t("day.empty") : t("day.emptyOffline")));
@@ -839,6 +843,40 @@ function renderDay(){
   if(canEdit()) panel.appendChild(h("button",{type:"button",class:"btn primary",onclick:function(){openEditor(null, selected);}}, t("day.addOn", {d:shortDate(selected)})));
   return panel;
 }
+
+/* The small card in the day panel: time, title and one line of context.
+   Clicking it opens the full card. */
+function renderMini(e, forDate){
+  var name = titleOf(e);
+  var laterDay = !!(e.endDate && forDate && forDate !== e.date);
+  var timed = !e.allDay && e.start && !laterDay;
+  var side = h("span",{class:"ev-side"});
+  if(timed){
+    side.appendChild(h("span",{class:"ev-start"},e.start));
+    if(e.end) side.appendChild(h("span",{class:"ev-end"},e.end));
+  } else side.appendChild(h("span",{class:"tile"},icon(e.type)));
+  var meta = facts(e, forDate);
+  if(e.allDay) meta.unshift(t("when.allDay"));
+  var btn = h("button",{type:"button",class:"mini","aria-label":t("ev.open", {d:name}),onclick:function(){openDetail(e, forDate);}},
+    side,
+    h("span",{class:"mini-body"},
+      h("span",{class:"micro ev-type"}, timed ? icon(e.type) : null, t("type." + e.type)),
+      h("span",{class:"mini-title"},name),
+      e.location ? h("span",{class:"mini-line"},e.location) : null,
+      meta.length ? h("span",{class:"mini-line"},meta.join(" · ")) : null));
+  return h("li",{class:"ev-mini t-" + e.type}, btn);
+}
+var detail = document.getElementById("detail"), detailBody = document.getElementById("detailBody");
+function openDetail(e, forDate){
+  detailBody.textContent = "";
+  detailBody.appendChild(renderEvent(e, forDate));
+  document.getElementById("detailDate").textContent = longDate(forDate || e.date);
+  if(typeof detail.showModal === "function") detail.showModal(); else detail.setAttribute("open","");
+  document.getElementById("detailClose").focus();
+}
+function closeDetail(){if(detail.open) detail.close();}
+document.getElementById("detailClose").addEventListener("click", closeDetail);
+detail.addEventListener("click", function(ev){if(ev.target === detail) closeDetail();});
 
 function renderEvent(e, forDate){
   var li = h("li",{class:"ev t-" + e.type});
@@ -1029,6 +1067,7 @@ f.Date.addEventListener("change", function(){
 
 function showErr(text){f.Err.textContent = text; f.Err.hidden = !text;}
 function openEditor(e, date, asCopy){
+  closeDetail();
   editingId = e && !asCopy ? e.id : null;
   document.getElementById("dlgTitle").textContent = t(editingId ? "dlg.edit" : "dlg.add");
   f.Title.value = e ? e.title : "";

@@ -348,3 +348,86 @@ dialog::backdrop{background:rgba(8,18,30,.55)}
 @media (max-width:640px){
   .next-main{flex:1 1 calc(100% - 60px)}
 }
+
+/* ================= Round 3: the calendar comes first ================= */
+.wrap{max-width:1480px}
+.cols{grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.hero{min-height:0;padding:20px 28px 52px;margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,5vw,3.5rem)}
+.hero-sub{margin-top:8px;font-size:1rem}
+.hero .facts{margin-top:10px}
+.bar{margin-bottom:12px}
+.month-title{font-size:1.6rem;margin-bottom:8px}
+
+.cell{min-height:158px;padding:7px}
+.blank{min-height:158px}
+.chip{font-size:.8rem;padding:3px 7px}
+.num{font-size:1rem}
+
+/* Day panel: small cards that open the full one */
+.panel{padding:14px;border-radius:16px}
+.panel h2{font-size:1.15rem}
+.step{width:34px;height:34px;font-size:1.15rem}
+.panel .ev-list{gap:6px;margin-top:12px}
+.panel .btn.primary{margin-top:12px;min-height:40px;font-size:.92rem}
+.ev-mini{min-width:0}
+.mini{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:9px 10px 9px 11px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:inset 3px 0 0 var(--tc)}
+.mini:hover{border-color:var(--celeste-deep);background:var(--surface-2)}
+.mini .ev-side{padding-top:1px}
+.mini .ev-start{font-size:.98rem}
+.mini .ev-end{font-size:.76rem}
+.mini .tile{width:34px;height:34px;border-radius:10px}
+.mini .tile .ico{width:17px;height:17px}
+.mini-body{display:grid;gap:1px;min-width:0}
+.mini-title{font-family:var(--display);font-weight:700;font-size:.98rem;line-height:1.25;overflow-wrap:anywhere}
+.mini-line{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mini .ev-type{font-size:.64rem}
+.mini .ev-type .ico{width:12px;height:12px}
+
+#detail .ev-list{margin-top:0}
+#detail h2{font-size:1.3rem}
+
+@media (min-width:641px){
+  /* Next up as one slim line */
+  .next{padding:8px 14px;margin-bottom:12px;border-radius:12px;box-shadow:none}
+  .next .tile{width:32px;height:32px;border-radius:9px}
+  .next-main{display:flex;align-items:baseline;gap:12px}
+  .next-main .micro{flex:none}
+  .next-title{font-size:1.05rem;flex:none;max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .next-meta{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .next-when{padding:4px 11px;font-size:.84rem}
+}
+@media (max-width:1100px) and (min-width:901px){
+  .cols{grid-template-columns:minmax(0,1fr) 260px}
+  .cell,.blank{min-height:140px}
+}
+@media (max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .cell,.blank{min-height:112px}
+}
+@media (max-width:640px){
+  .hero{padding:16px 16px 50px}
+  .hero-art{height:96px}
+  .cell,.blank{min-height:64px}
+  .mini{padding:11px 12px}
+}
+
+/* Whole month on screen: a short header, and day cells sized to the window */
+.hero{padding:16px 24px 18px;margin-bottom:12px;border-radius:18px;align-items:center}
+.hero-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.hero h1{font-size:clamp(2.1rem,4vw,2.8rem);line-height:1}
+.hero-sub{margin:0}
+.hero .facts{flex-basis:100%;margin-top:8px}
+.hero-art .rays{stroke-width:18;stroke-dasharray:5 16.2}
+@media (min-width:901px){
+  .cell,.blank{min-height:clamp(104px,calc((100dvh - 366px) / 5),190px)}
+}
+@media (max-width:900px){
+  .hero{align-items:flex-start;padding:16px 18px 20px}
+  .hero-art{height:110px}
+}
+@media (max-width:640px){
+  .hero{padding:14px 16px 18px}
+  .hero-art{height:90px}
+}

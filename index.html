@@ -21,8 +21,8 @@
 <div class="wrap">
   <header class="hero">
     <svg class="hero-art" viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <circle class="rays" cx="1075" cy="168" r="62"/>
-      <circle class="sun" cx="1075" cy="168" r="36"/>
+      <circle class="rays" cx="900" cy="212" r="54"/>
+      <circle class="sun" cx="900" cy="212" r="30"/>
       <path class="ridge far" d="M0 196 90 168 170 188 290 122 372 170 470 132 560 184 690 108 770 158 860 128 960 178 1060 138 1140 172 1200 150V260H0Z"/>
       <path class="ridge near" d="M0 236 130 198 250 228 390 178 510 222 660 186 790 232 930 192 1050 230 1200 200V260H0Z"/>
     </svg>
@@ -91,6 +91,17 @@
   <span id="toastMsg"></span>
   <button class="btn small" id="toastAct" type="button" hidden></button>
 </div>
+
+<dialog id="detail" aria-labelledby="detailDate">
+  <div class="dlg">
+    <h2 id="detailDate"></h2>
+    <ul class="ev-list" id="detailBody"></ul>
+    <div class="dlg-actions">
+      <span class="grow"></span>
+      <button class="btn" id="detailClose" type="button" data-i18n="detail.close">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="editor" aria-labelledby="dlgTitle">
   <form class="dlg" id="editorForm" method="post" novalidate>
